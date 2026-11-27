@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CartBreak · Pause before you buy</title>
+<meta name="description" content="CartBreak pauses you when you open a shopping app, asks if it's a need or a want, and tracks the money you keep.">
+<meta property="og:title" content="CartBreak · Pause before you buy">
+<meta property="og:description" content="Beat shopping urges the moment they hit, and watch the money you keep add up.">
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0A0A0C;--card:#16161A;--text:#F5F5F7;--dim:#A1A1A9;--faint:#6B6B74;--lime:#C8F560;--line:#26262C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--lime);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:700;font-size:18px;letter-spacing:-.3px}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav a{color:var(--dim);font-size:14px;margin-left:20px}
+footer{border-top:1px solid var(--line);margin-top:72px}
+footer .wrap{padding:28px 24px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.hero{padding:80px 0 40px}
+.hero img.app{width:84px;height:84px;border-radius:22px}
+.hero h1{font-size:56px;line-height:1.05;letter-spacing:-2px;margin-top:26px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:var(--dim);font-size:19px;max-width:560px;margin-top:18px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--lime);color:#0A0A0C;font-weight:700;padding:15px 26px;border-radius:999px;font-size:16px}
+.cta:hover{text-decoration:none;opacity:.92}
+.note{color:var(--faint);font-size:13px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
+.card{background:var(--card);border-radius:20px;padding:22px}
+.card h3{font-size:17px;letter-spacing:-.2px}
+.card p{color:var(--dim);font-size:15px;margin-top:6px}
+.num{color:var(--lime);font-weight:800;font-size:13px;letter-spacing:1px}
+h2.sec{font-size:26px;letter-spacing:-.6px;margin-top:72px}
+.shot{width:100%;border-radius:20px;margin-top:40px;display:block}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="icon.png" alt="">CartBreak</a><nav><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap">
+ <section class="hero">
+  <img class="app" src="icon.png" alt="CartBreak app icon">
+  <h1>Pause before<br>you <em>buy.</em></h1>
+  <p>CartBreak steps in when you open a shopping app, asks one honest question (need it or want it?) and adds every skipped buy to your savings.</p>
+  <!-- TODO: once the app is live, replace href with https://play.google.com/store/apps/details?id=com.studiocisko.cartbreak -->
+  <a class="cta" href="#">Coming soon to Google Play</a>
+  <div class="note">Android · No account · Your data stays on your phone</div>
+ </section>
+ <img class="shot" src="phones.png" alt="CartBreak pause screen and savings overview" style="max-width:520px;margin-left:auto;margin-right:auto">
+ <h2 class="sec">How it works</h2>
+ <div class="grid">
+  <div class="card"><div class="num">01</div><h3>Pause</h3><p>Open Amazon, Temu or any app you choose, and CartBreak shows a short breathing pause first.</p></div>
+  <div class="card"><div class="num">02</div><h3>Ask</h3><p>Need it or want it? Needs go straight through. Wants get a second look.</p></div>
+  <div class="card"><div class="num">03</div><h3>Keep it</h3><p>Skip the want and the money is added to your savings, streak and goals.</p></div>
+ </div>
+ <h2 class="sec">Private by design</h2>
+ <div class="grid">
+  <div class="card"><h3>No account</h3><p>Nothing to sign up for. Everything you log stays on your phone.</p></div>
+  <div class="card"><h3>Only sees which app opens</h3><p>The shopping guard never reads your screen, what you type or your messages.</p></div>
+  <div class="card"><h3>Pay once</h3><p>Pro is a one-time $9.99 unlock. No subscription, no ads.</p></div>
+ </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Studio Cisko LLC · <a href="mailto:support@cartbreak.app">support@cartbreak.app</a></span><a href="privacy.html">Privacy Policy</a></div></footer>
+</body></html>
