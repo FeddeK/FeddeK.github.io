@@ -49,12 +49,13 @@ main strong{color:var(--text);font-weight:600}
 <p>This data is never transmitted to us or to anyone else. It is deleted when you uninstall CartBreak or choose <strong>Settings → Delete all data</strong>.</p>
 
 <h2>Accessibility Service</h2>
-<p>CartBreak includes an optional feature, the <strong>shopping guard</strong>, which uses Android’s Accessibility Service API. When you turn it on, CartBreak uses it for one purpose only: <strong>detecting which app comes to the foreground</strong>, so it can show a pause screen when you open an app you have chosen to guard.</p>
+<p>CartBreak includes an optional feature, the <strong>shopping guard</strong>, which uses Android’s Accessibility Service API. When you turn it on, CartBreak uses it for one purpose only: <strong>detecting which app comes to the foreground</strong>, so it can show a breather screen when you open an app you have chosen to guard. To do that, it briefly covers that app with a full-screen CartBreak screen until the breather opens.</p>
 <p>The shopping guard:</p>
 <ul>
 <li>does <strong>not</strong> read the content of your screen, what you type, passwords, messages or any other personal data</li>
-<li>does <strong>not</strong> collect, store or transmit any information about your app usage</li>
-<li>can be turned off at any time in Android Settings → Accessibility</li>
+<li>does <strong>not</strong> send any information about your app usage off your phone (it only keeps a short note of the last guarded app it saw, on your phone, for the “Is it working?” check)</li>
+<li>only takes an action itself when you ask it to: tapping “close” on its screen takes you to your home screen</li>
+<li>can be turned off at any time in CartBreak or in Android Settings → Accessibility</li>
 </ul>
 <p>We ask for your explicit consent in the app before you enable it.</p>
 
