@@ -2,71 +2,361 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BetBreak · A breather before you bet</title>
-<meta name="description" content="BetBreak gives you a breather when you open a betting app, asks if it's a planned bet or just an urge, and tracks the money you keep.">
+<meta name="description" content="BetBreak steps in when you open a betting app, asks if it's a planned bet or just an urge, and adds every bet you skip to the money you keep.">
 <meta property="og:title" content="BetBreak · A breather before you bet">
 <meta property="og:description" content="Beat betting urges the moment they hit, and watch the money you keep add up.">
+<meta property="og:image" content="https://studiocisko.com/betbreak/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0C0C">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0C0C0C;--card:#1A1814;--text:#F7F3E8;--dim:#ADA594;--faint:#7A7366;--lime:#F2C14E;--line:#2C2A24}
+:root{--bg:#0C0C0C;--bg2:#121110;--card:#1A1814;--card2:#232019;--text:#F7F3E8;--dim:#ADA594;--faint:#706A5D;--gold:#F2C14E;--gold2:#FFD873;--line:#2C2A24;--warn:#FF8A4C}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg)}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--lime);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text);font-weight:700;font-size:18px;letter-spacing:-.3px}
-.brand img{width:34px;height:34px;border-radius:9px}
-nav a{color:var(--dim);font-size:14px;margin-left:20px}
-footer{border-top:1px solid var(--line);margin-top:72px}
-footer .wrap{padding:28px 24px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:2.4px;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(34px,4.6vw,54px);line-height:1.04;letter-spacing:-.038em;font-weight:800;margin-top:14px}
+h2 em,h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--dim);font-size:18px;max-width:560px;margin-top:16px}
+section{padding:120px 0 0}
 
-.hero{padding:80px 0 40px}
-.hero img.app{width:84px;height:84px;border-radius:22px}
-.hero h1{font-size:56px;line-height:1.05;letter-spacing:-2px;margin-top:26px}
-.hero h1 em{font-style:normal;color:var(--lime)}
-.hero p{color:var(--dim);font-size:19px;max-width:560px;margin-top:18px}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--lime);color:#0C0C0C;font-weight:700;padding:15px 26px;border-radius:999px;font-size:16px}
-.cta:hover{text-decoration:none;opacity:.92}
-.note{color:var(--faint);font-size:13px;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
-.card{background:var(--card);border-radius:20px;padding:22px}
-.card h3{font-size:17px;letter-spacing:-.2px}
-.card p{color:var(--dim);font-size:15px;margin-top:6px}
-.num{color:var(--lime);font-weight:800;font-size:13px;letter-spacing:1px}
-h2.sec{font-size:26px;letter-spacing:-.6px;margin-top:72px}
-.shot{width:100%;border-radius:20px;margin-top:40px;display:block}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(12,12,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(44,42,36,.6)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--text);font-weight:800;font-size:18px;letter-spacing:-.4px}
+.brand img{width:30px;height:30px;mix-blend-mode:lighten}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:var(--dim);font-size:14px;font-weight:500}
+nav a:hover{color:var(--text)}
+nav .pill{background:var(--gold);color:#0C0C0C;font-weight:700;padding:9px 16px;border-radius:999px}
+nav .pill:hover{color:#0C0C0C;background:var(--gold2)}
+
+/* hero */
+.hero{position:relative;padding:84px 0 40px}
+.hero:before{content:"";position:absolute;inset:-66px 0 auto;height:900px;z-index:-1;
+ background:radial-gradient(600px 420px at 78% 38%,rgba(242,193,78,.16),transparent 70%),
+            radial-gradient(500px 300px at 10% 10%,rgba(242,193,78,.05),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(26,24,20,.7);border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;color:var(--dim);font-weight:500}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(242,193,78,0)}}
+h1{font-size:clamp(52px,7.4vw,96px);line-height:.96;letter-spacing:-.045em;font-weight:900;margin-top:26px}
+.hero p.lead{font-size:20px;margin-top:26px;max-width:520px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#0C0C0C;box-shadow:0 10px 40px rgba(242,193,78,.25)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--card)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--faint);font-size:13.5px;font-weight:500}
+.trust span:before{content:"✓";color:var(--gold);margin-right:7px;font-weight:800}
+
+/* phone */
+.stage{position:relative;height:640px}
+.phone{position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(3deg);width:300px;height:620px;border-radius:48px;background:#14130F;border:9px solid #24221C;box-shadow:0 50px 120px rgba(0,0,0,.7),0 0 0 1px #34312A inset;overflow:hidden;padding:46px 24px 24px}
+.phone:before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#0C0C0C}
+.ph-cap{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--gold);text-align:center;margin-top:20px}
+.ph-t{font-size:24px;font-weight:800;text-align:center;letter-spacing:-.6px;margin-top:6px}
+.ring{position:relative;width:216px;height:216px;margin:34px auto 0}
+.ring svg{position:absolute;inset:0}
+.ring .glow{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(242,193,78,.28),rgba(242,193,78,.04) 70%);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.82);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:66px;font-weight:300;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.ph-nudge{font-size:14px;color:var(--dim);text-align:center;margin-top:30px;min-height:44px;line-height:1.45;transition:opacity .4s}
+.ph-btn{margin-top:22px;background:var(--gold);color:#0C0C0C;border-radius:18px;text-align:center;font-weight:800;font-size:15px;padding:15px}
+.ph-link{text-align:center;color:var(--faint);font-size:13px;margin-top:14px}
+.float{position:absolute;background:rgba(26,24,20,.92);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:bob 6s ease-in-out infinite}
+.float small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.3px;color:var(--faint)}
+.float b{display:block;font-size:26px;font-weight:800;color:var(--gold);letter-spacing:-1px;line-height:1.15}
+.float span{font-size:12px;color:var(--dim)}
+.f1{left:-6px;top:120px}
+.f2{right:-14px;bottom:90px;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* marquee */
+.marquee{margin-top:90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.track{display:flex;gap:56px;width:max-content;animation:scroll 40s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-size:22px;font-weight:700;letter-spacing:-.5px;color:var(--faint);white-space:nowrap;position:relative}
+.track span s{text-decoration:none;position:relative}
+.track span s:after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:var(--gold);border-radius:2px;transform:rotate(-2deg)}
+.track span:before{content:"●";color:var(--gold);font-size:10px;position:relative;top:-4px;margin-right:56px;opacity:.6}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.step .k{font-size:64px;font-weight:900;letter-spacing:-3px;color:transparent;-webkit-text-stroke:1.5px var(--line);line-height:1;position:absolute;right:22px;top:18px}
+.step .ic{width:48px;height:48px;border-radius:14px;background:rgba(242,193,78,.12);display:flex;align-items:center;justify-content:center}
+.step h3{font-size:22px;letter-spacing:-.6px;margin-top:22px}
+.step p{color:var(--dim);font-size:15.5px;margin-top:8px}
+.chips{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.chip.on{background:var(--gold);color:#0C0C0C;border-color:var(--gold)}
+
+/* calculator */
+.calc{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.panel label{font-size:14px;color:var(--dim);font-weight:500;display:flex;justify-content:space-between;align-items:baseline}
+.panel label b{font-size:34px;color:var(--text);letter-spacing:-1px;font-weight:800}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:4px;background:var(--line);margin:18px 0 34px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--gold);border:5px solid #0C0C0C;box-shadow:0 0 0 1px var(--gold);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold);border:5px solid #0C0C0C;cursor:pointer}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res div{background:var(--card2);border-radius:20px;padding:20px}
+.res small{font-size:12px;color:var(--faint);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.res b{display:block;font-size:30px;font-weight:800;letter-spacing:-1.2px;margin-top:4px}
+.res .hl{grid-column:span 2;background:linear-gradient(135deg,rgba(242,193,78,.18),rgba(242,193,78,.04));border:1px solid rgba(242,193,78,.3)}
+.res .hl b{font-size:52px;color:var(--gold);letter-spacing:-2.4px}
+.res .hl span{color:var(--dim);font-size:14px}
+.fine{color:var(--faint);font-size:12.5px;margin-top:14px}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:56px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px;grid-column:span 2}
+.f.wide{grid-column:span 3}
+.f h3{font-size:19px;letter-spacing:-.4px;margin-top:18px}
+.f p{color:var(--dim);font-size:15px;margin-top:6px}
+.streak{display:flex;gap:6px;margin-top:4px}
+.streak i{flex:1;height:44px;border-radius:10px;background:var(--gold)}
+.streak i.off{background:var(--line)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:64px}
+.bars i{flex:1;background:var(--line);border-radius:6px 6px 3px 3px}
+.bars i.hot{background:var(--gold)}
+.goal{background:var(--card2);border-radius:16px;padding:14px 16px}
+.goal .row{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.goal .row b{color:var(--gold)}
+.goal .bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.goal .bar i{display:block;height:100%;width:62%;background:var(--gold);border-radius:4px}
+
+/* privacy */
+.priv{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.priv>div{padding:34px;border-right:1px solid var(--line)}
+.priv>div:last-child{border:0}
+.priv h3{font-size:19px;letter-spacing:-.4px}
+.priv p{color:var(--dim);font-size:15px;margin-top:8px}
+.priv .big{font-size:44px;font-weight:900;color:var(--gold);letter-spacing:-2px;line-height:1;margin-bottom:14px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px;max-width:860px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.plan.pro{border-color:rgba(242,193,78,.45);background:linear-gradient(180deg,rgba(242,193,78,.09),var(--card) 60%)}
+.plan .nm{font-weight:800;font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.plan.pro .nm{color:var(--gold)}
+.plan .pr{font-size:48px;font-weight:900;letter-spacing:-2px;margin-top:10px;line-height:1}
+.plan .pr span{font-size:16px;color:var(--dim);font-weight:500;letter-spacing:0}
+.plan .sub{color:var(--dim);font-size:14px;margin-top:8px;min-height:22px}
+.plan ul{list-style:none;margin-top:24px;display:grid;gap:11px}
+.plan li{font-size:15px;color:var(--text);padding-left:28px;position:relative}
+.plan li:before{content:"";position:absolute;left:0;top:4px;width:17px;height:17px;border-radius:50%;background:rgba(242,193,78,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23F2C14E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+
+/* faq */
+.faq{margin-top:48px;max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-size:18px;font-weight:600;letter-spacing:-.3px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:18px;font-size:28px;font-weight:300;color:var(--gold);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--dim);font-size:16px;padding:0 40px 24px 0}
+
+/* help + final */
+.help{margin-top:120px;border-radius:32px;padding:44px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}
+.help h3{font-size:28px;letter-spacing:-1px;line-height:1.15}
+.help p{color:var(--dim);margin-top:10px}
+.help .num{white-space:nowrap;font-size:clamp(28px,7.4vw,34px);font-weight:900;letter-spacing:-1px;color:var(--text)}
+.help .num a{color:var(--text)}
+.help .alt{color:var(--dim);font-size:14px;margin-top:6px}
+.final{text-align:center;padding:140px 0 120px;position:relative}
+.final:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px 300px at 50% 55%,rgba(242,193,78,.14),transparent 70%)}
+.final img{width:88px;height:88px;mix-blend-mode:lighten}
+.final h2{font-size:clamp(44px,6.4vw,80px);letter-spacing:-.045em;margin-top:22px}
+.final .ctas{justify-content:center}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding:30px 28px;color:var(--faint);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer nav{gap:20px}footer nav a{font-size:13.5px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media (max-width:900px){
+ .hero .wrap,.calc,.help{grid-template-columns:1fr}
+ .stage{height:600px}
+ .steps,.priv,.plans{grid-template-columns:1fr}
+ .priv>div{border-right:0;border-bottom:1px solid var(--line)}
+ .feat{grid-template-columns:1fr}.f,.f.wide{grid-column:auto}
+ nav a:not(.pill){display:none}
+ section{padding-top:90px}
+ .f1{left:0}.f2{right:0}
+}
+@media (max-width:420px){.help{padding:30px 24px}.phone{transform:translateX(-50%) scale(.9)}.float{display:none}.res b{font-size:24px}.res .hl b{font-size:40px}}
 </style></head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="icon.png" alt="">BetBreak</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
-<main class="wrap">
- <section class="hero">
-  <img class="app" src="icon.png" alt="BetBreak app icon">
+<header><div class="wrap">
+ <a class="brand" href="./"><img src="icon.png" alt="">BetBreak</a>
+ <nav><a href="#how">How it works</a><a href="#cost">True cost</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="pill" href="#get">Get BetBreak</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+ <div>
+  <span class="badge"><i></i>Coming soon to Google Play</span>
   <h1>A breather<br>before you <em>bet.</em></h1>
-  <p>BetBreak steps in when you open a betting app, asks one honest question (a planned bet, or just an urge?) and adds every bet you skip to the money you keep.</p>
-  <a class="cta" href="#">Coming soon to Google Play</a>
-  <div class="note">Android · No account · Your data stays on your phone</div>
- </section>
- <h2 class="sec">How it works</h2>
- <div class="grid">
-  <div class="card"><div class="num">01</div><h3>Breathe</h3><p>Open a sportsbook, casino or any app you choose, and BetBreak shows a short breather first.</p></div>
-  <div class="card"><div class="num">02</div><h3>Ask</h3><p>A planned bet within your limit goes through. An urge, a loss to chase or a late-night boost gets a second look.</p></div>
-  <div class="card"><div class="num">03</div><h3>Keep it</h3><p>Skip the bet and the money is added to what you kept, your streak and your goals.</p></div>
+  <p class="lead">Open a betting app and BetBreak steps in first: fifteen calm seconds, one honest question, and every bet you skip goes to the money you keep.</p>
+  <div class="ctas"><a class="btn btn-gold" href="#get">Get early access</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+  <div class="trust"><span>No account</span><span>Data stays on your phone</span><span>Never shows gambling ads</span></div>
  </div>
- <h2 class="sec">Made for the moments that matter</h2>
- <div class="grid">
-  <div class="card"><h3>Chasing a loss</h3><p>The breather catches the "one more to win it back" moment before it gets expensive.</p></div>
-  <div class="card"><h3>No-bet challenges</h3><p>7, 14 or 30 days without a bet, with a streak to protect.</p></div>
-  <div class="card"><h3>Know your patterns</h3><p>See what sets you off, which apps pull hardest and the hours you are most at risk.</p></div>
+ <div class="stage" aria-hidden="true">
+  <div class="phone">
+   <div class="ph-cap">YOU OPENED A BETTING APP</div>
+   <div class="ph-t">Take a breath first</div>
+   <div class="ring"><svg viewBox="0 0 216 216" id="ticks"></svg><div class="glow"></div><div class="n" id="count">15</div></div>
+   <div class="ph-nudge" id="nudge">Chasing a loss is how<br>small losses get big.</div>
+   <div class="ph-btn">Not betting</div>
+   <div class="ph-link">A planned bet</div>
+  </div>
+  <div class="float f1"><small>MONEY KEPT</small><b>$1,240</b><span>+$185 this month</span></div>
+  <div class="float f2"><small>STREAK</small><b>23 days</b><span>without a bet</span></div>
  </div>
- <h2 class="sec">Private by design</h2>
- <div class="grid">
-  <div class="card"><h3>No account</h3><p>Nothing to sign up for. Everything you log stays on your phone.</p></div>
-  <div class="card"><h3>Only sees which app opens</h3><p>The betting guard never reads your screen, what you type or your messages.</p></div>
-  <div class="card"><h3>Not a betting company</h3><p>BetBreak isn't connected to any sportsbook or casino, and never shows gambling ads.</p></div>
+</div></div>
+
+<div class="marquee" aria-label="What the urge says"><div class="track">
+ <span><s>One more to win it back</s></span><span><s>Boosted odds, tonight only</s></span><span><s>It's only twenty bucks</s></span><span><s>I'll just check the lines</s></span><span><s>This parlay can't miss</s></span><span><s>Free bet, so it doesn't count</s></span><span><s>Last one, then I'm done</s></span>
+ <span><s>One more to win it back</s></span><span><s>Boosted odds, tonight only</s></span><span><s>It's only twenty bucks</s></span><span><s>I'll just check the lines</s></span><span><s>This parlay can't miss</s></span><span><s>Free bet, so it doesn't count</s></span><span><s>Last one, then I'm done</s></span>
+</div></div>
+
+<section id="how"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">How it works</div>
+ <h2>Urges peak fast.<br><em>They fade</em> just as fast.</h2>
+ <p class="lead">Most urges pass in a few minutes. BetBreak puts a short pause right where it counts: between opening the app and placing the bet.</p></div>
+ <div class="steps">
+  <div class="step reveal"><div class="k">01</div><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+   <h3>Breathe</h3><p>Open a sportsbook, casino or any app you pick, and a calm breather shows up before the odds do.</p></div>
+  <div class="step reveal"><div class="k">02</div><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><circle cx="12" cy="18" r=".6" fill="#F2C14E"/><circle cx="12" cy="12" r="9"/></svg></div>
+   <h3>Ask</h3><p>A planned bet, or just an urge? Planned bets within your limit go through. Urges get a second look.</p>
+   <div class="chips"><span class="chip">A planned bet</span><span class="chip on">Just an urge</span></div></div>
+  <div class="step reveal"><div class="k">03</div><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.2-5 3.2c0 4.6 10 2.6 10 7.3 0 2-2.2 3.3-5 3.3s-5-1.2-5-3.1"/></svg></div>
+   <h3>Keep it</h3><p>Walk away and the money lands in what you kept, your streak and your goals. Watch it add up.</p></div>
  </div>
- <h2 class="sec">Need to talk to someone?</h2>
- <div class="card" style="margin-top:20px"><p style="margin:0">The National Problem Gambling Helpline is free, confidential and open 24/7 in the US: call <strong>1-800-522-4700</strong>, text <strong>800GAM</strong>, or <a href="https://www.ncpgambling.org/chat">chat online</a>. In a crisis, call or text <strong>988</strong>.</p></div>
+</div></section>
+
+<section id="cost"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">The true cost</div>
+ <h2>Small bets aren't<br><em>small.</em></h2>
+ <p class="lead">Slide to what you bet in a typical week and see what it adds up to.</p></div>
+ <div class="calc reveal">
+  <div class="panel">
+   <label>You bet each week <b id="wk">$50</b></label>
+   <input type="range" id="amt" min="10" max="500" step="10" value="50" aria-label="Weekly betting amount">
+   <label>You earn per hour <b id="hr">$25</b></label>
+   <input type="range" id="wage" min="10" max="100" step="1" value="25" aria-label="Hourly wage">
+   <p class="fine">Most bettors lose more than they win over time, so the money you put in is a fair guide to what it costs you.</p>
+  </div>
+  <div class="panel res">
+   <div class="hl"><small>Invested instead, in 10 years</small><b id="inv">$37,800</b><span>at a 7% average yearly return</span></div>
+   <div><small>Per year</small><b id="yr">$2,600</b></div>
+   <div><small>Hours of work</small><b id="hrs">104 h</b></div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Everything you need</div>
+ <h2>Built for game day,<br>late nights and <em>bad beats.</em></h2></div>
+ <div class="feat">
+  <div class="f wide reveal"><div class="streak"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+   <h3>No-bet challenges</h3><p>7, 14 or 30 days without a bet, with a streak worth protecting.</p></div>
+  <div class="f wide reveal"><div class="goal"><div class="row"><span>✈️ Trip to Lisbon</span><b>62%</b></div><div class="bar"><i></i></div></div>
+   <h3>Goals that pull you forward</h3><p>Give every skipped bet a job: a trip, a debt paid off, a rainy-day fund.</p></div>
+  <div class="f reveal"><div class="bars"><i style="height:30%"></i><i style="height:22%"></i><i style="height:40%"></i><i style="height:35%"></i><i class="hot" style="height:92%"></i><i class="hot" style="height:70%"></i><i style="height:28%"></i></div>
+   <h3>Know your patterns</h3><p>What sets you off, which apps pull hardest, your riskiest hours.</p></div>
+  <div class="f reveal"><div class="ic" style="width:48px;height:48px;border-radius:14px;background:rgba(242,193,78,.12);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+   <h3>Guard schedules</h3><p>Stronger on game nights, weekends or after midnight, when it's hardest.</p></div>
+  <div class="f reveal"><div class="ic" style="width:48px;height:48px;border-radius:14px;background:rgba(242,193,78,.12);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2C14E" stroke-width="2" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6"/></svg></div>
+   <h3>Learn what works</h3><p>Short guides on urge surfing, chasing losses, deposit limits and self-exclusion.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Private by design</div>
+ <h2>Your betting is <em>your</em> business.</h2></div>
+ <div class="priv reveal">
+  <div><div class="big">0</div><h3>Accounts</h3><p>Nothing to sign up for. Everything you log stays on your phone.</p></div>
+  <div><div class="big">1</div><h3>Thing it sees</h3><p>Which app you open. Never your screen, what you type or your messages.</p></div>
+  <div><div class="big">0</div><h3>Betting partners</h3><p>Not connected to any sportsbook or casino. No gambling ads, ever.</p></div>
+ </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Pricing</div>
+ <h2>Cheaper than <em>one bad parlay.</em></h2></div>
+ <div class="plans">
+  <div class="plan reveal"><div class="nm">Free</div><div class="pr">$0</div><div class="sub">Free for good</div>
+   <ul><li>The breather on any 2 apps</li><li>Money kept, streak and history</li><li>One savings goal</li><li>Your last 7 days of insights</li><li>Guides and support</li></ul></div>
+  <div class="plan pro reveal"><div class="nm">Pro</div><div class="pr">$20 <span>first year</span></div><div class="sub">Then $30 a year, or $5 a month. Cancel any time.</div>
+   <ul><li>Guard any number of apps</li><li>No-bet challenges</li><li>Guard schedules</li><li>Longer breathers when you keep coming back</li><li>Full insights and unlimited goals</li><li>No ads</li></ul></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <div class="reveal"><div class="eyebrow">Questions</div><h2>Good to know</h2></div>
+ <div class="faq reveal">
+  <details><summary>Can't I just skip the breather?</summary><p>Yes, and that's on purpose. BetBreak isn't a lock. It gives you a few seconds to notice the urge, and that's often all it takes. For a hard stop, pair it with the self-exclusion and deposit limits that betting apps and many states offer; the guides in the app show you how.</p></details>
+  <details><summary>Which apps does it work with?</summary><p>Any app on your phone. BetBreak suggests sportsbooks, casinos and prediction apps it finds, and you can add anything else that pulls you in.</p></details>
+  <details><summary>Why does it need the Accessibility permission?</summary><p>It's the only way Android lets an app notice which app you just opened. BetBreak uses it for that alone: it doesn't read your screen, what you type or your messages, and nothing leaves your phone. You can turn it off any time.</p></details>
+  <details><summary>Is it for iPhone?</summary><p>Android comes first. An iPhone version is planned.</p></details>
+  <details><summary>Is BetBreak a treatment for gambling problems?</summary><p>No. It's a self-help tool that adds a pause. If betting is hurting you or someone you love, please talk to someone: the helpline below is free and confidential.</p></details>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="help reveal">
+ <div><h3>Need to talk to someone?</h3><p>The National Problem Gambling Helpline is free, confidential and open 24/7 in the US. You don't have to have it all figured out to call.</p></div>
+ <div><div class="num"><a href="tel:18005224700">1-800-522-4700</a></div><div class="alt">Text 800GAM · <a href="https://www.ncpgambling.org/chat">Chat online</a> · In a crisis, call or text 988</div></div>
+</div></div>
+
+<div class="final" id="get"><div class="wrap reveal">
+ <img src="icon.png" alt="BetBreak">
+ <h2>Bet on <em>yourself</em><br>instead.</h2>
+ <p class="lead" style="margin:18px auto 0">BetBreak is coming soon to Google Play. Want to know the day it's out?</p>
+ <div class="ctas"><a class="btn btn-gold" href="mailto:studiocisko@gmail.com?subject=BetBreak%20early%20access&body=Let%20me%20know%20when%20BetBreak%20is%20out.">Email me when it's out</a></div>
+ <div class="trust" style="justify-content:center"><span>Android</span><span>18+</span><span>Free to start</span></div>
+</div></div>
 </main>
-<footer><div class="wrap"><span>© 2026 Studio Cisko LLC · <a href="mailto:studiocisko@gmail.com">studiocisko@gmail.com</a></span><span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></span></div></footer>
+
+<footer><div class="wrap"><span>© 2026 Studio Cisko LLC · <a href="mailto:studiocisko@gmail.com">studiocisko@gmail.com</a></span><nav><a href="../">Studio Cisko</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav></div></footer>
+
+<script>
+(function(){
+ // breather ring
+ var g=document.getElementById('ticks'),N=72,lines=[];
+ for(var i=0;i<N;i++){var a=i/N*2*Math.PI-Math.PI/2,r1=94,r2=106,l=document.createElementNS('http://www.w3.org/2000/svg','line');
+  l.setAttribute('x1',108+r1*Math.cos(a));l.setAttribute('y1',108+r1*Math.sin(a));l.setAttribute('x2',108+r2*Math.cos(a));l.setAttribute('y2',108+r2*Math.sin(a));
+  l.setAttribute('stroke','#2C2A24');l.setAttribute('stroke-width','3.5');l.setAttribute('stroke-linecap','round');g.appendChild(l);lines.push(l);}
+ var nudges=['Chasing a loss is how<br>small losses get big.','The odds will still be<br>there in 15 seconds.','Boosts are built to<br>make you bet more.','What would future you<br>want right now?'];
+ var t=15,k=0,c=document.getElementById('count'),nu=document.getElementById('nudge');
+ function draw(){var on=Math.round(N*(1-t/15));for(var i=0;i<N;i++)lines[i].setAttribute('stroke',i<on?'#F2C14E':'#2C2A24');c.textContent=t;}
+ draw();
+ setInterval(function(){t--;if(t<0){t=15;k=(k+1)%nudges.length;nu.style.opacity=0;setTimeout(function(){nu.innerHTML=nudges[k];nu.style.opacity=1},400);}draw();},1000);
+
+ // calculator
+ var amt=document.getElementById('amt'),wage=document.getElementById('wage');
+ function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+ function calc(){var w=+amt.value,h=+wage.value,yr=w*52,r=.07/12,m=yr/12,fv=m*((Math.pow(1+r,120)-1)/r);
+  document.getElementById('wk').textContent=money(w);document.getElementById('hr').textContent=money(h);
+  document.getElementById('yr').textContent=money(yr);document.getElementById('hrs').textContent=Math.round(yr/h)+' h';
+  document.getElementById('inv').textContent=money(Math.round(fv/100)*100);
+  [amt,wage].forEach(function(e){var p=(e.value-e.min)/(e.max-e.min)*100;e.style.background='linear-gradient(90deg,#F2C14E '+p+'%,#2C2A24 '+p+'%)'});}
+ amt.oninput=wage.oninput=calc;calc();
+
+ // reveal on scroll
+ var els=document.querySelectorAll('.reveal');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}
+ else els.forEach(function(e){e.classList.add('in')});
+})();
+</script>
 </body></html>
