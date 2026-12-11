@@ -7,54 +7,26 @@
 <meta property="og:description" content="AudioDuck, DuckTape and PixelDuck.">
 <meta property="og:image" content="https://studiocisko.com/audioduck/logo.png">
 <link rel="icon" href="audioduck/icon.png">
-<style>
-:root{--bg:#0F1013;--card:#1A1B20;--text:#F3F3F5;--dim:#A6A8B1;--faint:#71737D;--line:#2A2C33;--duck:#F5C542;--lime:#C8F560}
-*{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{background:var(--bg)}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:var(--duck);text-decoration:none}a:hover{text-decoration:underline}
-img{display:block;max-width:100%;height:auto}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;font-size:18px;letter-spacing:-.3px}
-.brand:hover{text-decoration:none}
-.brand img{width:32px;height:32px;border-radius:8px}
-nav a{color:var(--dim);font-size:14px;margin-left:20px}
-h2{font-size:15px;font-weight:600;color:var(--dim);letter-spacing:.2px;margin-top:48px}
-h2 span{color:var(--faint);font-weight:400}
-.plugins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}
-.plugin{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;color:var(--text)}
-.plugin:hover{text-decoration:none;outline:1px solid var(--line)}
-.plugin .shot{aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%;border-bottom:1px solid var(--line)}
-.plugin .body{display:flex;align-items:center;gap:14px;padding:16px 18px 18px}
-.plugin .body img{width:48px;height:48px;border-radius:12px;flex:none}
-.plugin h3{font-size:19px;letter-spacing:-.3px;line-height:1.3}
-.plugin .kind{color:var(--faint);font-size:13px}
-footer{border-top:1px solid var(--line);margin-top:72px}
-footer .wrap{padding:24px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
-footer a{color:var(--dim)}
-@media (max-width:600px){nav a{margin-left:14px}h2{margin-top:32px}}
-</style></head>
+<link rel="stylesheet" href="site.css">
+</head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="audioduck/icon.png" alt="">Studio Cisko</a><nav><a href="#plugins">Plugins</a><a href="mailto:info@studiocisko.com">Contact</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="./"><img src="audioduck/icon.png" alt="">Studio Cisko</a><nav><a class="on" href="./">Plugins</a><a href="apps/">Apps</a><a href="mailto:info@studiocisko.com">Contact</a></nav></div></header>
 <main class="wrap">
- <h2 id="plugins">Plugins <span>· VST3 and CLAP for Windows</span></h2>
- <div class="plugins">
-  <a class="plugin" href="audioduck/">
+ <div class="title"><h1>Plugins</h1><p>VST3 and CLAP for Windows</p></div>
+ <div class="grid">
+  <a class="item" href="audioduck/">
    <img class="shot" src="audioduck/screenshot.png" alt="AudioDuck" width="920" height="640">
-   <div class="body"><img src="audioduck/icon.png" alt=""><div><h3>AudioDuck</h3><div class="kind">Sidechain ducker · $5</div></div></div>
+   <div class="body"><img src="audioduck/icon.png" alt=""><div><h2>AudioDuck</h2><div class="kind">Sidechain ducker · $5</div></div></div>
   </a>
-  <a class="plugin" href="ducktape/">
+  <a class="item" href="ducktape/">
    <img class="shot" src="ducktape/screenshot.png" alt="DuckTape" width="800" height="530">
-   <div class="body"><img src="ducktape/icon.png" alt=""><div><h3>DuckTape</h3><div class="kind">Tape saturation</div></div></div>
+   <div class="body"><img src="ducktape/icon.png" alt=""><div><h2>DuckTape</h2><div class="kind">Tape saturation</div></div></div>
   </a>
-  <a class="plugin" href="pixelduck/">
+  <a class="item" href="pixelduck/">
    <img class="shot" src="pixelduck/screenshot.png" alt="PixelDuck" width="880" height="660">
-   <div class="body"><img src="pixelduck/icon.png" alt=""><div><h3>PixelDuck</h3><div class="kind">8-bit chip synth</div></div></div>
+   <div class="body"><img src="pixelduck/icon.png" alt=""><div><h2>PixelDuck</h2><div class="kind">8-bit chip synth</div></div></div>
   </a>
  </div>
-
 </main>
-<footer><div class="wrap"><span>© 2026 Studio Cisko LLC · Denver · <a href="mailto:info@studiocisko.com">info@studiocisko.com</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span><a href="mailto:info@studiocisko.com">info@studiocisko.com</a></div></footer>
 </body></html>
