@@ -1,119 +1,70 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio Cisko · Audio plugins for producers</title>
-<meta name="description" content="Studio Cisko makes playful, affordable audio plugins: AudioDuck (sidechain ducking), DuckTape (tape saturation) and PixelDuck (8-bit chip synth). VST3 and CLAP for Windows.">
-<meta property="og:title" content="Studio Cisko · Audio plugins for producers">
-<meta property="og:description" content="AudioDuck, DuckTape and PixelDuck: playful, affordable plugins for making music.">
+<title>Studio Cisko · Audio plugins</title>
+<meta name="description" content="Audio plugins by Studio Cisko: AudioDuck, DuckTape and PixelDuck.">
+<meta property="og:title" content="Studio Cisko · Audio plugins">
+<meta property="og:description" content="AudioDuck, DuckTape and PixelDuck.">
 <meta property="og:image" content="https://studiocisko.com/audioduck/logo.png">
 <link rel="icon" href="audioduck/icon.png">
 <style>
 :root{--bg:#0F1013;--card:#1A1B20;--text:#F3F3F5;--dim:#A6A8B1;--faint:#71737D;--line:#2A2C33;--duck:#F5C542;--lime:#C8F560}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{background:var(--bg)}
-body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--duck);text-decoration:none}a:hover{text-decoration:underline}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 header{border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;font-size:18px;letter-spacing:-.3px}
+.brand:hover{text-decoration:none}
 .brand img{width:32px;height:32px;border-radius:8px}
 nav a{color:var(--dim);font-size:14px;margin-left:20px}
-.hero{padding:72px 0 8px;text-align:center}
-.ducks{display:flex;justify-content:center;gap:18px;margin-bottom:28px}
-.ducks img{width:88px;height:88px;border-radius:22px}
-.hero h1{font-size:54px;line-height:1.05;letter-spacing:-2px;max-width:820px;margin:0 auto}
-.hero h1 span{color:var(--duck)}
-.hero p{color:var(--dim);font-size:19px;max-width:640px;margin:18px auto 0}
-h2{font-size:28px;letter-spacing:-.7px;margin-top:72px}
-.sub{color:var(--dim);margin-top:4px}
-.plugins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:24px}
-.plugin{display:flex;flex-direction:column;background:var(--card);border-radius:20px;overflow:hidden;color:var(--text)}
+h2{font-size:15px;font-weight:600;color:var(--dim);letter-spacing:.2px;margin-top:48px}
+h2 span{color:var(--faint);font-weight:400}
+.plugins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:16px}
+.plugin{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;color:var(--text)}
 .plugin:hover{text-decoration:none;outline:1px solid var(--line)}
 .plugin .shot{aspect-ratio:4/3;object-fit:cover;object-position:top;width:100%;border-bottom:1px solid var(--line)}
-.plugin .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
-.plugin .name{display:flex;align-items:center;gap:12px}
-.plugin .name img{width:44px;height:44px;border-radius:11px}
-.plugin h3{font-size:21px;letter-spacing:-.4px}
-.plugin small{display:block;color:var(--duck);font-size:13px;font-weight:600}
-.plugin p{color:var(--dim);font-size:15px}
-.plugin .more{margin-top:auto;padding-top:8px;color:var(--duck);font-weight:600;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:20px}
-.card{background:var(--card);border-radius:18px;padding:22px}
-.card h3{font-size:17px;letter-spacing:-.2px}
-.card p{color:var(--dim);font-size:15px;margin-top:6px}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:20px}
-.app{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;color:var(--text)}
-.app:hover{text-decoration:none;outline:1px solid var(--line)}
-.app img{width:48px;height:48px;border-radius:12px;flex:none;background:#0D0D10}
-.app h3{font-size:16px}
-.app p{color:var(--dim);font-size:14px;line-height:1.45}
-.app span{color:var(--lime);font-size:12px;font-weight:600}
-.contact{color:var(--dim);margin-top:12px}
-footer{border-top:1px solid var(--line);margin-top:80px}
-footer .wrap{padding:28px 24px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.plugin .body{display:flex;align-items:center;gap:14px;padding:16px 18px 18px}
+.plugin .body img{width:48px;height:48px;border-radius:12px;flex:none}
+.plugin h3{font-size:19px;letter-spacing:-.3px;line-height:1.3}
+.plugin .kind{color:var(--faint);font-size:13px}
+.plugin .pun{color:var(--duck);font-size:14px;margin-top:2px}
+.apps{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px}
+.app{display:flex;gap:10px;align-items:center;color:var(--text);font-size:15px}
+.app img{width:32px;height:32px;border-radius:8px;background:#0D0D10}
+.app span{color:var(--faint);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:72px}
+footer .wrap{padding:24px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--dim)}
-@media (max-width:600px){.hero{padding-top:48px}.hero h1{font-size:38px}.ducks img{width:64px;height:64px;border-radius:16px}nav a{margin-left:14px}}
+@media (max-width:600px){nav a{margin-left:14px}h2{margin-top:32px}}
 </style></head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="audioduck/icon.png" alt="">Studio Cisko</a><nav><a href="#plugins">Plugins</a><a href="#contact">Contact</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="./"><img src="audioduck/icon.png" alt="">Studio Cisko</a><nav><a href="#plugins">Plugins</a><a href="#apps">Apps</a><a href="mailto:studiocisko@gmail.com">Contact</a></nav></div></header>
 <main class="wrap">
- <section class="hero">
-  <div class="ducks">
-   <img src="audioduck/icon.png" alt="AudioDuck">
-   <img src="ducktape/icon.png" alt="DuckTape">
-   <img src="pixelduck/icon.png" alt="PixelDuck">
-  </div>
-  <h1>Playful plugins for <span>making music.</span></h1>
-  <p>Studio Cisko makes small, affordable audio plugins that do one thing well and are fun to use. Made in Denver, in and for Ableton Live.</p>
- </section>
-
- <h2 id="plugins">Plugins</h2>
- <p class="sub">VST3 and CLAP for Windows. macOS coming soon.</p>
+ <h2 id="plugins">Plugins <span>· VST3 and CLAP for Windows, Mac soon</span></h2>
  <div class="plugins">
   <a class="plugin" href="audioduck/">
-   <img class="shot" src="audioduck/screenshot.png" alt="The AudioDuck plugin window" width="920" height="640">
-   <div class="body">
-    <div class="name"><img src="audioduck/icon.png" alt=""><div><h3>AudioDuck</h3><small>Sidechain ducking · $5</small></div></div>
-    <p>Draw how your track ducks, in time with the beat, your MIDI or your kick. With BAND, duck only the lows.</p>
-    <span class="more">See AudioDuck →</span>
-   </div>
+   <img class="shot" src="audioduck/screenshot.png" alt="AudioDuck" width="920" height="640">
+   <div class="body"><img src="audioduck/icon.png" alt=""><div><h3>AudioDuck</h3><div class="kind">Sidechain ducker · $5</div><div class="pun">Gets your mix's ducks in a row.</div></div></div>
   </a>
   <a class="plugin" href="ducktape/">
-   <img class="shot" src="ducktape/screenshot.png" alt="The DuckTape plugin window" width="800" height="530">
-   <div class="body">
-    <div class="name"><img src="ducktape/icon.png" alt=""><div><h3>DuckTape</h3><small>Tape saturation</small></div></div>
-    <p>Four tape machines, three tape types, wow, age and hiss. From gentle glue to a worn-out cassette.</p>
-    <span class="more">See DuckTape →</span>
-   </div>
+   <img class="shot" src="ducktape/screenshot.png" alt="DuckTape" width="800" height="530">
+   <div class="body"><img src="ducktape/icon.png" alt=""><div><h3>DuckTape</h3><div class="kind">Tape saturation</div><div class="pun">Holds your mix together, like the other kind.</div></div></div>
   </a>
   <a class="plugin" href="pixelduck/">
-   <img class="shot" src="pixelduck/screenshot.png" alt="The PixelDuck plugin window" width="880" height="660">
-   <div class="body">
-    <div class="name"><img src="pixelduck/icon.png" alt=""><div><h3>PixelDuck</h3><small>8-bit chip synth</small></div></div>
-    <p>Five classic sound chips from 80s consoles and home computers, emulated from their own clocks.</p>
-    <span class="more">See PixelDuck →</span>
-   </div>
+   <img class="shot" src="pixelduck/screenshot.png" alt="PixelDuck" width="880" height="660">
+   <div class="body"><img src="pixelduck/icon.png" alt=""><div><h3>PixelDuck</h3><div class="kind">8-bit chip synth</div><div class="pun">Insert coin to quack.</div></div></div>
   </a>
  </div>
 
- <h2>Why Studio Cisko</h2>
- <div class="grid">
-  <div class="card"><h3>Fair prices</h3><p>Small, focused plugins at prices that don't need a sale to make sense.</p></div>
-  <div class="card"><h3>No accounts, no keys</h3><p>Buy, install, make music. Our plugins work offline and collect no data.</p></div>
-  <div class="card"><h3>Made by a producer</h3><p>Built in and for Ableton Live, and supported by a real person who answers email.</p></div>
- </div>
-
- <h2 id="apps">Also from Studio Cisko</h2>
- <p class="sub">Small phone apps for better habits.</p>
+ <h2 id="apps">Apps</h2>
  <div class="apps">
-  <a class="app" href="cartbreak/"><img src="cartbreak/icon.png" alt=""><div><h3>CartBreak</h3><p>A breather before you buy.</p><span>Coming soon to Google Play</span></div></a>
-  <a class="app" href="betpause/"><img src="betpause/icon.png" alt=""><div><h3>BetPause</h3><p>A breather before you bet.</p><span>In development</span></div></a>
+  <a class="app" href="cartbreak/"><img src="cartbreak/icon.png" alt="">CartBreak <span>for Android, soon</span></a>
+  <a class="app" href="betpause/"><img src="betpause/icon.png" alt="">BetPause <span>in development</span></a>
  </div>
-
- <h2 id="contact">Contact</h2>
- <p class="contact">Questions, support or press: <a href="mailto:studiocisko@gmail.com">studiocisko@gmail.com</a><br>Studio Cisko LLC · Denver, Colorado, USA</p>
 </main>
-<footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span><span><a href="cartbreak/privacy.html">CartBreak Privacy</a> · <a href="cartbreak/terms.html">CartBreak Terms</a> · <a href="betpause/privacy.html">BetPause Privacy</a> · <a href="betpause/terms.html">BetPause Terms</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Studio Cisko LLC · Denver · <a href="mailto:studiocisko@gmail.com">studiocisko@gmail.com</a></span><span><a href="cartbreak/privacy.html">CartBreak Privacy</a> · <a href="cartbreak/terms.html">Terms</a> · <a href="betpause/privacy.html">BetPause Privacy</a> · <a href="betpause/terms.html">Terms</a></span></div></footer>
 </body></html>
