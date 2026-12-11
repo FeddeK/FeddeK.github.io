@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixelDuck · 8-bit chip synth</title>
+<meta name="description" content="PixelDuck is an 8-bit chip synth plugin (VST3 and CLAP) that emulates five classic sound chips: 2A03, DMG, SID, AY-3-8910 and SN76489.">
+<meta property="og:title" content="PixelDuck · 8-bit chip synth">
+<meta property="og:description" content="Five classic sound chips, emulated from their own clocks. Arpeggiator, chip drum kits and the quirks that make chiptune sound like chiptune.">
+<meta property="og:image" content="https://studiocisko.com/pixelduck/logo.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../plugins.css">
+<style>:root{--accent:#F5C542;--accent2:#E5484D}</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="icon.png" alt="">PixelDuck</a><nav><a href="#chips">Chips</a><a href="#faq">FAQ</a><a href="../">Studio Cisko</a></nav></div></header>
+<main class="wrap">
+ <section class="hero">
+  <img class="logo" src="logo.png" alt="PixelDuck logo: a pixel-art rubber duck with headphones next to the PixelDuck name" width="806" height="232" style="width:min(560px,90%)">
+  <h1>The sound chips of the 80s, in your DAW.</h1>
+  <p>PixelDuck emulates five classic console and home-computer sound chips. No samples: every channel runs from the chip's own clock, so the pitch, the volume steps and the noise come out the way the hardware made them.</p>
+  <div class="buy">
+   <a class="btn primary" href="mailto:studiocisko@gmail.com?subject=Tell%20me%20when%20PixelDuck%20is%20out">Email me when it's out</a>
+   <a class="btn ghost" href="#chips">See what it does</a>
+  </div>
+  <p class="price">Coming soon · Windows (VST3 and CLAP) · macOS coming soon</p>
+  <img class="shot" src="screenshot.png" alt="The PixelDuck plugin window: the 2A03 chip's pulse wave on a scope, envelope, pitch and arpeggiator knobs, and an on-screen keyboard" width="880" height="660">
+ </section>
+
+ <h2 id="chips">Five chips</h2>
+ <p class="lead">Pick a chip, then a channel: pulse, triangle or wave, noise, or a drum kit made from the chip itself.</p>
+ <div class="table"><table>
+  <tr><th>Chip</th><th>What you get</th></tr>
+  <tr><td>2A03</td><td>Pulse with four duty cycles, the 4-bit stepped triangle, long and short ("metallic") noise, and the console's output filters.</td></tr>
+  <tr><td>DMG</td><td>Pulse, a 32-step wave channel (triangle, saw, sine, organ, square) and 15-bit or 7-bit noise.</td></tr>
+  <tr><td>SID 6581 / 8580</td><td>Pulse with PWM, saw, triangle, combined waves, noise and the resonant filter. The 6581 is darker and grittier.</td></tr>
+  <tr><td>AY-3-8910</td><td>Square with logarithmic volume, the hardware envelope played as a "buzzer" waveform, and 17-bit noise.</td></tr>
+  <tr><td>SN76489</td><td>Square with 2 dB volume steps, and white or periodic noise that follows the key: the classic bass trick.</td></tr>
+ </table></div>
+
+ <img class="shot" src="screenshot-sid.png" alt="PixelDuck on the SID chip: a pulse wave through the resonant filter" width="880" height="660" loading="lazy">
+
+ <h2>Built for chiptune</h2>
+ <div class="grid">
+  <div class="card"><h3>Arpeggiator and chords</h3><p>Up, down, played or random, synced to your song or stepped in video frames. Chords play as fast arpeggios, the classic chiptune trick.</p></div>
+  <div class="card"><h3>Chip drum kits</h3><p>Every key plays a different drum built from the chip's own channels, in the General MIDI layout.</p></div>
+  <div class="card"><h3>Authentic or clean</h3><p>Chip tuning keeps each chip's slightly-off pitches and quirks. Anti-alias gives you clean output, or turn it off for all the grit.</p></div>
+  <div class="card"><h3>Mono or poly</h3><p>One voice with glide, like the real chip, or up to eight voices for chords and pads.</p></div>
+  <div class="card"><h3>Sweeps and vibrato</h3><p>Pitch sweeps for lasers and drops, vibrato and glide, with an envelope that steps through the chip's 16 levels like a game's sound driver.</p></div>
+  <div class="card"><h3>35 presets</h3><p>Factory sounds across all five chips, including a drum kit for each, shown as game cartridges. Save your own and share them as files.</p></div>
+ </div>
+
+ <h2>Specs</h2>
+ <div class="specs">
+  <div class="spec"><span>Formats</span><b>VST3 and CLAP instrument</b></div>
+  <div class="spec"><span>System</span><b>Windows 10 or 11, 64-bit</b></div>
+  <div class="spec"><span>Voices</span><b>Mono, or up to 8 in Poly</b></div>
+  <div class="spec"><span>macOS</span><b>Coming soon (VST3, CLAP, AU)</b></div>
+ </div>
+
+ <h2 id="faq">Questions</h2>
+ <div class="faq">
+  <div><h3>Does it use samples?</h3><p>No. Each chip's channels are generated the way the hardware does it, so notes, envelopes and noise behave like the real thing.</p></div>
+  <div><h3>Which DAWs does it work in?</h3><p>Any Windows DAW that loads VST3 or CLAP instruments, including Ableton Live.</p></div>
+  <div><h3>Do I need an account or a license key?</h3><p>No. PixelDuck works offline and collects no data.</p></div>
+  <div><h3>Something not working?</h3><p>Email <a href="mailto:studiocisko@gmail.com">studiocisko@gmail.com</a> and we'll help.</p></div>
+ </div>
+
+ <h2>More from Studio Cisko</h2>
+ <div class="more">
+  <a href="../audioduck/"><img src="../audioduck/icon.png" alt=""><span>AudioDuck<small>Sidechain ducking</small></span></a>
+  <a href="../ducktape/"><img src="../ducktape/icon.png" alt=""><span>DuckTape<small>Tape saturation</small></span></a>
+ </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Studio Cisko LLC · Denver, Colorado</span><span><a href="../">studiocisko.com</a> · <a href="mailto:studiocisko@gmail.com">studiocisko@gmail.com</a></span></div></footer>
+</body></html>
