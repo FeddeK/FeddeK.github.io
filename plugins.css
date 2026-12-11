@@ -54,3 +54,6 @@ td{color:var(--dim)}td:first-child{color:var(--text)}
 footer{margin-top:96px}
 footer .wrap{padding:28px 24px;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media (max-width:600px){.hero h1{font-size:34px}h2{font-size:25px}nav a{margin-left:14px}}
+@media (min-width:2300px){header,main,footer{zoom:1.35}}
+@media (min-width:3000px){header,main,footer{zoom:1.75}}
+@media (min-width:3600px){header,main,footer{zoom:2}}
