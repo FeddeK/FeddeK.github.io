@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FilterDuck · Analog-modelled filters</title>
+<meta name="description" content="FilterDuck is an analog-modelled filter plugin (VST3 and CLAP): six filter circuits, two filters with routing, drive, an LFO, an envelope follower, sidechain and MIDI control.">
+<meta property="og:title" content="FilterDuck · Analog-modelled filters">
+<meta property="og:description" content="Six filter circuits, two filters with routing, drive and saturation, and a cutoff that moves with an LFO, your audio, a sidechain or MIDI notes.">
+<meta property="og:image" content="https://studiocisko.com/filterduck/logo.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../plugins.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="icon.png" alt="">FilterDuck</a><nav><a href="#filters">Filters</a><a href="#faq">FAQ</a><a href="../">Studio Cisko</a></nav></div></header>
+<main class="wrap">
+ <section class="hero">
+  <img class="logo" src="logo.png" alt="FilterDuck logo: a pixel-art duck with headphones on a big filter knob" width="263" height="317" style="width:min(240px,60%)">
+  <h1>Classic filter circuits, for any sound.</h1>
+  <p>FilterDuck puts six analog filter circuits on your tracks: the warm transistor ladder, the squelchy diode ladder, a screaming Sallen-Key and more. Two filters, drive and a cutoff that moves on its own.</p>
+  <p class="price">Windows (VST3 and CLAP)</p>
+  <img class="shot" src="screenshot.png" alt="The FilterDuck plugin window: a large frequency response over the live spectrum, two filter panels with model menus, and knobs for drive, LFO, envelope and MIDI" width="1060" height="700">
+ </section>
+
+ <h2 id="filters">Six filters</h2>
+ <p class="lead">Each one is a model of a circuit, solved so it behaves like the real thing when you push it: resonance that sings, drive that saturates.</p>
+ <div class="table"><table>
+  <tr><th>Filter</th><th>Character</th></tr>
+  <tr><td>Ladder</td><td>The warm, fat transistor ladder. Self-oscillates at high resonance. LP, BP and HP modes.</td></tr>
+  <tr><td>Diode</td><td>Rubbery, squelchy resonance: the acid bassline sound.</td></tr>
+  <tr><td>Scream</td><td>Sallen-Key with clipping in the resonance: aggressive and screaming.</td></tr>
+  <tr><td>Smooth</td><td>State-variable: clean and round, never self-oscillates.</td></tr>
+  <tr><td>Cascade</td><td>An OTA cascade like the classic polysynths: smooth, singing resonance.</td></tr>
+  <tr><td>Hybrid</td><td>The cascade with a Morph from low-pass through band-pass to high-pass, for sweeps no single mode can do.</td></tr>
+ </table></div>
+
+ <h2>Everything around them</h2>
+ <div class="grid">
+  <div class="card"><h3>Two filters</h3><p>Serial, parallel, left/right or mid/side, each with its own model and resonance. Filter B follows A with an offset.</p></div>
+  <div class="card"><h3>Drive and saturation</h3><p>Push the level into the filters, add saturation before or after, and Bass Comp brings back the low end resonance takes away.</p></div>
+  <div class="card"><h3>Movement</h3><p>An LFO synced to the song, an envelope follower on your audio or a sidechain, and audio-rate filter FM.</p></div>
+  <div class="card"><h3>MIDI</h3><p>Play notes to set the cutoff (key tracking with glide), or retrigger the LFO from MIDI.</p></div>
+  <div class="card"><h3>See what it does</h3><p>The response curve over the live spectrum. Drag in the display to set cutoff and resonance.</p></div>
+  <div class="card"><h3>Presets and A/B</h3><p>Factory presets for every filter, your own presets, and A/B to compare two settings.</p></div>
+ </div>
+
+ <h2>Specs</h2>
+ <div class="specs">
+  <div class="spec"><span>Formats</span><b>VST3 and CLAP</b></div>
+  <div class="spec"><span>System</span><b>Windows 10 or 11, 64-bit</b></div>
+  <div class="spec"><span>Quality</span><b>Up to 8x oversampling</b></div>
+ </div>
+
+ <h2 id="faq">Questions</h2>
+ <div class="faq">
+  <div><h3>Is it a copy of a specific synth's filter?</h3><p>No. The filters are modelled on what these kinds of circuits are known for, not measured copies of specific products.</p></div>
+  <div><h3>Which DAWs does it work in?</h3><p>Any Windows DAW that loads VST3 or CLAP plugins, including Ableton Live.</p></div>
+  <div><h3>Do I need an account or a license key?</h3><p>No. FilterDuck works offline and collects no data.</p></div>
+  <div><h3>Something not working?</h3><p>Email <a href="mailto:info@studiocisko.com">info@studiocisko.com</a> and we'll help.</p></div>
+ </div>
+
+ <h2>More from Studio Cisko</h2>
+ <div class="more">
+  <a href="../analogduck/"><img src="../analogduck/icon.png" alt=""><span>AnalogDuck<small>Analog polysynth</small></span></a>
+  <a href="../ducktape/"><img src="../ducktape/icon.png" alt=""><span>DuckTape<small>Tape saturation</small></span></a>
+ </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span><span><a href="../">studiocisko.com</a> · <a href="mailto:info@studiocisko.com">info@studiocisko.com</a></span></div></footer>
+</body></html>
