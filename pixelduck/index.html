@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PixelDuck · 8-bit chip synth</title>
-<meta name="description" content="PixelDuck is an 8-bit chip synth plugin (VST3 and CLAP) that emulates five classic sound chips: 2A03, DMG, SID, AY-3-8910 and SN76489.">
+<meta name="description" content="PixelDuck is a chiptune synth plugin for Windows and Mac (VST3 and AU) with ten sound chips from classic consoles and computers, from the NES and Game Boy to the Commodore 64 and Sega Genesis.">
 <meta property="og:title" content="PixelDuck · 8-bit chip synth">
-<meta property="og:description" content="Five classic sound chips, emulated from their own clocks. Arpeggiator, chip drum kits and the quirks that make chiptune sound like chiptune.">
+<meta property="og:description" content="Ten sound chips from old consoles and computers, from the NES and Game Boy to the Commodore 64 and Sega Genesis, in one synth for Windows and Mac.">
 <meta property="og:image" content="https://studiocisko.com/pixelduck/logo.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="../plugins.css">
@@ -15,46 +15,52 @@
 <main class="wrap">
  <section class="hero">
   <img class="logo" src="logo.png" alt="PixelDuck logo: a pixel-art rubber duck with headphones next to the PixelDuck name" width="806" height="232" style="width:min(560px,90%)">
-  <h1>Insert coin to quack.</h1>
-  <p>PixelDuck emulates five classic console and home-computer sound chips. No samples: every channel runs from the chip's own clock, so the pitch, the volume steps and the noise come out the way the hardware made them.</p>
-  <p class="price"><b>$29</b> one-time · Windows (VST3 and CLAP)</p>
+  <h1>Ten sound chips from old consoles and computers, in one synth.</h1>
+  <p>The NES, the Game Boy, the Commodore 64, the Sega Genesis and six more. PixelDuck rebuilds each chip from how the hardware works instead of using samples, so it sounds and behaves like the real thing.</p>
+  <p class="price"><b>$29</b> one-time · Windows and Mac (VST3 and AU)</p>
   <img class="shot" src="screenshot.png" alt="The PixelDuck plugin window: the 2A03 chip's pulse wave on a scope, envelope, pitch and arpeggiator knobs, and an on-screen keyboard" width="880" height="700">
  </section>
 
- <h2 id="chips">Five chips</h2>
- <p class="lead">Pick a chip, then a channel: pulse, triangle or wave, noise, or a drum kit made from the chip itself.</p>
+ <h2 id="chips">Ten chips</h2>
+ <p class="lead">Pick a chip, then a channel. When a chip is missing a channel, it borrows it from the other sound chip in the same machine, like the real one did.</p>
  <div class="table"><table>
-  <tr><th>Chip</th><th>What you get</th></tr>
-  <tr><td>2A03</td><td>Pulse with four duty cycles, the 4-bit stepped triangle, long and short ("metallic") noise, and the console's output filters.</td></tr>
-  <tr><td>DMG</td><td>Pulse, a 32-step wave channel (triangle, saw, sine, organ, square) and 15-bit or 7-bit noise.</td></tr>
-  <tr><td>SID 6581 / 8580</td><td>Pulse with PWM, saw, triangle, combined waves, noise and the resonant filter. The 6581 is darker and grittier.</td></tr>
-  <tr><td>AY-3-8910</td><td>Square with logarithmic volume, the hardware envelope played as a "buzzer" waveform, and 17-bit noise.</td></tr>
-  <tr><td>SN76489</td><td>Square with 2 dB volume steps, and white or periodic noise that follows the key: the classic bass trick.</td></tr>
+  <tr><th>Chip</th><th>Used in</th><th>What you get</th></tr>
+  <tr><td>2A03</td><td>NES</td><td>Pulse with four duty cycles, the stepped triangle, long and short ("metallic") noise, and the DMC's crunchy 1-bit drums.</td></tr>
+  <tr><td>DMG</td><td>Game Boy</td><td>Pulse, the 32-step wave channel (triangle, saw, sine, organ, square) and two kinds of noise.</td></tr>
+  <tr><td>SID 6581 / 8580</td><td>Commodore 64</td><td>Pulse with PWM, saw, triangle, combined waves, noise and the resonant filter. The 6581 is darker and grittier.</td></tr>
+  <tr><td>AY-3-8910</td><td>ZX Spectrum, Amstrad CPC, MSX</td><td>Square with its log volume, the hardware envelope as a buzzing bass, and noise.</td></tr>
+  <tr><td>SN76489</td><td>Sega Master System, BBC Micro</td><td>Square with 2 dB volume steps, and the periodic noise behind the Master System's bass sound.</td></tr>
+  <tr><td>TIA</td><td>Atari 2600</td><td>Only 32 pitches per sound, famously out of tune, with its buzzy "distortion" tones.</td></tr>
+  <tr><td>VRC6</td><td>Famicom cartridges</td><td>Pulses with eight duty cycles and the 7-step sawtooth.</td></tr>
+  <tr><td>FDS</td><td>Famicom Disk System</td><td>A 64-step wavetable with pitch modulation, from a slow wobble to FM-like tones.</td></tr>
+  <tr><td>SCC</td><td>MSX cartridges</td><td>Eight 32-step wavetables: saw, square, sine, organ, brass, strings, bell and bass.</td></tr>
+  <tr><td>YM2612</td><td>Sega Genesis / Mega Drive</td><td>4-operator FM with eight instruments, including the slap bass, brass and electric piano.</td></tr>
  </table></div>
+ <p class="lead" style="font-size:13px;color:var(--faint)">Console and computer names are trademarks of their owners. PixelDuck is not affiliated with or endorsed by them.</p>
 
  <img class="shot" src="screenshot-sid.png" alt="PixelDuck on the SID chip: a pulse wave through the resonant filter" width="880" height="700" loading="lazy">
 
  <h2>Built for chiptune</h2>
  <div class="grid">
   <div class="card"><h3>Arpeggiator and chords</h3><p>Up, down, played or random, synced to your song or stepped in video frames. Chords play as fast arpeggios, the classic chiptune trick.</p></div>
-  <div class="card"><h3>Chip drum kits</h3><p>Every key plays a different drum built from the chip's own channels, in the General MIDI layout.</p></div>
+  <div class="card"><h3>Chip drum kits</h3><p>Each key plays a different drum made from the chip's own channels, laid out like General MIDI drums.</p></div>
   <div class="card"><h3>Authentic or clean</h3><p>Chip tuning keeps each chip's slightly-off pitches and quirks. Anti-alias gives you clean output, or turn it off for all the grit.</p></div>
   <div class="card"><h3>Mono or poly</h3><p>One voice with glide, like the real chip, or up to eight voices for chords and pads.</p></div>
   <div class="card"><h3>Sweeps and vibrato</h3><p>Pitch sweeps for lasers and drops, vibrato and glide, with an envelope that steps through the chip's 16 levels like a game's sound driver.</p></div>
-  <div class="card"><h3>35 presets</h3><p>Factory sounds across all five chips, including a drum kit for each, shown as game cartridges. Save your own and share them as files.</p></div>
+  <div class="card"><h3>72 presets</h3><p>Leads, basses, chords, pads and drum kits across all ten chips, shown as game cartridges. Save your own and share them as files.</p></div>
  </div>
 
  <h2>Specs</h2>
  <div class="specs">
-  <div class="spec"><span>Formats</span><b>VST3 and CLAP instrument</b></div>
-  <div class="spec"><span>System</span><b>Windows 10 or 11, 64-bit</b></div>
+  <div class="spec"><span>Formats</span><b>VST3, and AU on Mac</b></div>
+  <div class="spec"><span>System</span><b>Windows 10 or 11 (64-bit), macOS (Apple Silicon and Intel)</b></div>
   <div class="spec"><span>Voices</span><b>Mono, or up to 8 in Poly</b></div>
  </div>
 
  <h2 id="faq">Questions</h2>
  <div class="faq">
   <div><h3>Does it use samples?</h3><p>No. Each chip's channels are generated the way the hardware does it, so notes, envelopes and noise behave like the real thing.</p></div>
-  <div><h3>Which DAWs does it work in?</h3><p>Any Windows DAW that loads VST3 or CLAP instruments, including Ableton Live.</p></div>
+  <div><h3>Which DAWs does it work in?</h3><p>Any DAW that loads VST3 instruments, including Ableton Live and FL Studio, and on Mac also Logic and GarageBand (AU).</p></div>
   <div><h3>Do I need an account or a license key?</h3><p>No. PixelDuck works offline and collects no data.</p></div>
   <div><h3>Something not working?</h3><p>Email <a href="mailto:info@studiocisko.com">info@studiocisko.com</a> and we'll help.</p></div>
  </div>
