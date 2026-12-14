@@ -2,39 +2,106 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio Cisko · Audio plugins</title>
-<meta name="description" content="Audio plugins by Studio Cisko: AnalogDuck, FilterDuck, PixelDuck, DuckTape and AudioDuck.">
+<meta name="description" content="Audio plugins by Studio Cisko: AudioDuck, DuckTape, FilterDuck, PixelDuck and AnalogDuck. No license keys, no iLok, no subscriptions.">
 <meta property="og:title" content="Studio Cisko · Audio plugins">
-<meta property="og:description" content="AnalogDuck, FilterDuck, PixelDuck, DuckTape and AudioDuck.">
+<meta property="og:description" content="AudioDuck, DuckTape, FilterDuck, PixelDuck and AnalogDuck. Pay once, keep it forever.">
 <meta property="og:image" content="https://studiocisko.com/audioduck/logo.png">
 <link rel="icon" href="audioduck/icon.png">
-<link rel="stylesheet" href="site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Serif+Display&amp;family=Permanent+Marker&amp;family=Press+Start+2P&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="audioduck/icon.png" alt="">Studio Cisko</a><nav><a class="on" href="./">Plugins</a><a href="apps/">Apps</a><a href="contact/">Contact</a></nav></div></header>
-<main class="wrap center">
- <h1 class="sr">Plugins</h1>
- <div class="grid">
-  <a class="item" href="analogduck/">
-   <img class="shot" src="analogduck/screenshot.png" alt="AnalogDuck" width="1240" height="790">
-   <div class="body"><img src="analogduck/icon.png" alt=""><div><h2>AnalogDuck</h2><div class="kind">Analog polysynth · $39</div></div></div>
+
+<section class="hero pad">
+ <header class="top">
+  <a class="strip anton" href="./">Studio Cisko</a>
+  <nav class="label"><a class="on" href="#catalog">Plugins</a><a href="apps/">Apps</a><a href="contact/">Contact</a></nav>
+  <span class="marker" aria-hidden="true">vol. 01</span>
+ </header>
+
+ <div class="stage">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="tape" aria-hidden="true" style="right:52%;top:-14px;transform:rotate(-8deg)"></div>
+  <div class="tape" aria-hidden="true" style="right:-10px;bottom:30px;transform:rotate(12deg)"></div>
+  <div class="stack">
+   <h1 class="anton"><span class="strip">Studio</span><span class="strip">Cisko</span></h1>
+   <ul class="claims anton">
+    <li class="big"><span class="strip y">Audio plugins</span></li>
+    <li class="strip y">No license keys.</li>
+    <li class="strip y">No iLok.</li>
+    <li class="strip y">No subscriptions.</li>
+    <li class="strip y">No internet needed.</li>
+    <li class="strip">Free lifetime upgrades.</li>
+   </ul>
+   <span class="label formats">Windows / Mac · VST3 · AU</span>
+  </div>
+ </div>
+ <div class="tear down" style="background:var(--paper)" aria-hidden="true"></div>
+</section>
+
+<main id="catalog" class="catalog pad">
+ <div class="head">
+  <h2>The Catalog</h2>
+  <div class="side"><span class="marker" aria-hidden="true">page 02</span><span class="label">05 releases</span></div>
+ </div>
+ <div class="cards">
+  <a class="card" href="audioduck/">
+   <div class="art" aria-hidden="true"><span class="tape"></span></div>
+   <div class="info">
+    <h3 class="anton">AudioDuck</h3>
+    <p><b>SC-001</b> · Win / Mac<br>Sidechain ducker</p>
+    <div class="foot"><span class="anton">Free</span><span class="go">View</span></div>
+   </div>
   </a>
-  <a class="item" href="filterduck/">
-   <img class="shot" src="filterduck/screenshot.png" alt="FilterDuck" width="1060" height="700">
-   <div class="body"><img src="filterduck/icon.png" alt=""><div><h2>FilterDuck</h2><div class="kind">Analog-modelled filters · $9</div></div></div>
+  <a class="card" href="ducktape/">
+   <div class="art dark" aria-hidden="true"><span class="tape"></span></div>
+   <div class="info">
+    <h3 class="anton y">DuckTape</h3>
+    <p><b>SC-002</b> · Win / Mac<br>Tape saturation</p>
+    <div class="foot"><span class="anton">$5</span><span class="go">View</span></div>
+   </div>
   </a>
-  <a class="item" href="audioduck/">
-   <img class="shot" src="audioduck/screenshot.png" alt="AudioDuck" width="920" height="640">
-   <div class="body"><img src="audioduck/icon.png" alt=""><div><h2>AudioDuck</h2><div class="kind">Sidechain ducker · Free</div></div></div>
+  <a class="card" href="filterduck/">
+   <div class="art fine" aria-hidden="true"><span class="tape"></span></div>
+   <div class="info">
+    <h3 class="anton">FilterDuck</h3>
+    <p><b>SC-003</b> · Win / Mac<br>Analog-modelled filters</p>
+    <div class="foot"><span class="anton">$5</span><span class="go">View</span></div>
+   </div>
   </a>
-  <a class="item" href="ducktape/">
-   <img class="shot" src="ducktape/screenshot.png" alt="DuckTape" width="800" height="530">
-   <div class="body"><img src="ducktape/icon.png" alt=""><div><h2>DuckTape</h2><div class="kind">Tape saturation · $9</div></div></div>
+  <a class="card" href="pixelduck/">
+   <div class="art pixel" aria-hidden="true"><span class="tape"></span></div>
+   <div class="info">
+    <h3 class="y px">PixelDuck</h3>
+    <p><b>SC-004</b> · Win / Mac<br>Chiptune synth · 10 chips</p>
+    <div class="foot"><span class="anton">$29</span><span class="go">View</span></div>
+   </div>
   </a>
-  <a class="item" href="pixelduck/">
-   <img class="shot" src="pixelduck/screenshot.png" alt="PixelDuck" width="880" height="700">
-   <div class="body"><img src="pixelduck/icon.png" alt=""><div><h2>PixelDuck</h2><div class="kind">Chiptune synth · $29</div></div></div>
+  <a class="card" href="analogduck/">
+   <div class="art warm" aria-hidden="true"><span class="tape"></span></div>
+   <div class="info">
+    <h3 class="anton">AnalogDuck</h3>
+    <p><b>SC-005</b> · Win / Mac<br>Analog polysynth</p>
+    <div class="foot"><span class="anton">$39</span><span class="go">View</span></div>
+   </div>
   </a>
  </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span></div></footer>
+
+<section class="about pad" id="about">
+ <div class="tear up" aria-hidden="true"></div>
+ <div class="row">
+  <span class="marker" aria-hidden="true">about —</span>
+  <p class="anton"><span class="strip">Independent audio plugins.</span><span class="strip">Pay once, keep it forever.</span></p>
+ </div>
+</section>
+
+<footer class="pad label">
+ <div class="tear" aria-hidden="true"></div>
+ <a class="mail" href="mailto:info@studiocisko.com" style="text-transform:none">info@studiocisko.com</a>
+ <span>© 2026 Studio Cisko LLC</span>
+</footer>
+
 </body></html>
