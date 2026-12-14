@@ -11,18 +11,18 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700;font-size:18px;letter-spacing:-.3px}
 .brand img{width:32px;height:32px;border-radius:4px}
 nav a{color:var(--dim);font-size:14px;margin-left:20px}
-.hero{padding:56px 0 24px;text-align:center}
-.hero .logo{margin:0 auto 28px;width:min(440px,86%)}
-.hero h1{text-wrap:balance;font-size:44px;line-height:1.08;letter-spacing:-1.5px;max-width:760px;margin:0 auto}
-.hero p{color:var(--dim);font-size:19px;max-width:640px;margin:18px auto 0}
-.buy{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:30px}
+.hero{padding:56px 0 24px}
+.hero .logo{margin:0 0 28px;width:min(440px,86%)}
+.hero h1{text-wrap:balance;font-size:44px;line-height:1.08;letter-spacing:-1.5px;max-width:760px}
+.hero p{color:var(--dim);font-size:19px;max-width:640px;margin-top:18px}
+.buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
 .btn{display:inline-block;border-radius:6px;padding:14px 24px;font-weight:600;font-size:16px}
 .btn.primary{background:var(--accent);color:#141417}
 .btn.ghost{background:var(--card);color:var(--text)}
 .btn:hover{text-decoration:none;filter:brightness(1.07)}
 .price{color:var(--dim);font-size:15px;margin-top:14px}
 .price b{color:var(--text)}
-.shot{margin:44px auto 0;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 80px rgba(0,0,0,.5)}
+.shot{margin:44px 0 0;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 80px rgba(0,0,0,.5)}
 h2{font-size:30px;letter-spacing:-.8px;margin-top:80px}
 .lead{color:var(--dim);margin-top:8px;max-width:640px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:20px}
