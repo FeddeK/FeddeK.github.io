@@ -77,11 +77,17 @@ a{color:inherit}
 /* About */
 .about{position:relative;background:var(--y);padding-top:96px;padding-bottom:104px}
 .about .tear{background:var(--paper)}
-.about .row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start}
+.about .row{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center}
 .about .marker{font-size:22px;transform:rotate(-5deg);padding-top:8px}
 .about p{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:clamp(36px,5vw,72px)}
 .about .strip{padding:6px 16px 10px;transform:rotate(-1deg)}
 .about .strip+.strip{margin-left:1.2em;transform:rotate(.7deg)}
+.about p{flex:1 1 520px}
+.cisko{position:relative;flex:0 0 auto;width:min(300px,80vw);margin:-24px 0 0 auto;background:var(--card);padding:12px 12px 14px;border:2px solid var(--k);box-shadow:8px 8px 0 var(--k);transform:rotate(2.5deg)}
+.cisko .tape{top:-14px;left:calc(50% - 50px);width:100px;height:30px;z-index:1;transform:rotate(-4deg)}
+.cisko img{display:block;width:100%;height:auto;background:var(--y);filter:grayscale(1) contrast(1.25) brightness(1.08);mix-blend-mode:multiply;transition:filter .2s}
+.cisko:hover img{filter:none;mix-blend-mode:normal}
+.cisko figcaption{font-size:18px;line-height:1.25;margin-top:10px;transform:rotate(-2deg)}
 
 /* Footer */
 footer{position:relative;padding-top:56px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
@@ -96,5 +102,6 @@ footer a.mail:hover{text-decoration:underline}
  .claims,.claims .big{justify-content:flex-start;align-self:flex-start}
  .hero h1 .strip:last-child{margin-left:.4em}
  .about .strip+.strip{margin-left:.4em}
+ .cisko{margin:8px auto 0}
 }
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
