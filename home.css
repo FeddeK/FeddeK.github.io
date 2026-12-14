@@ -55,16 +55,11 @@ a{color:inherit}
 .card:nth-child(odd){transform:rotate(-.5deg)}
 .card:nth-child(even){transform:rotate(.4deg)}
 .card:hover{transform:rotate(0) translateY(-4px)}
-.art{position:relative;height:170px;border-bottom:2px solid var(--k);background-color:var(--y);background-image:radial-gradient(circle,var(--k) 2.2px,transparent 2.6px);background-size:7px 7px}
-.art::after{content:"";position:absolute;inset:0;background:var(--y);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 25% 30%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 60% 70% at 25% 30%,#000 0%,transparent 70%)}
-.art.dark{background-color:#3A3A36;background-image:radial-gradient(circle,var(--k) 2.4px,transparent 2.8px)}
-.art.dark::after{background:none;background-image:radial-gradient(circle,var(--paper) 1.4px,transparent 1.8px);background-size:7px 7px;background-position:3px 3px;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 70% 60%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 50% 60% at 70% 60%,#000 0%,transparent 70%)}
-.art.fine{background-image:radial-gradient(circle,var(--k) 1.6px,transparent 2px);background-size:6px 6px}
-.art.fine::after{-webkit-mask-image:radial-gradient(ellipse 45% 55% at 75% 70%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 45% 55% at 75% 70%,#000 0%,transparent 70%)}
-.art.pixel{background-color:var(--k);background-image:linear-gradient(90deg,rgba(242,221,61,.18) 50%,transparent 50%),linear-gradient(rgba(242,221,61,.18) 50%,transparent 50%);background-size:12px 12px}
-.art.pixel::after{display:none}
-.art.warm{background-color:#3A3A36;background-image:radial-gradient(circle,var(--k) 2px,transparent 2.4px);background-size:6px 6px}
-.art.warm::after{background:none;background-image:radial-gradient(circle,var(--y) 1.5px,transparent 1.9px);background-size:6px 6px;background-position:3px 3px;-webkit-mask-image:radial-gradient(ellipse 55% 50% at 30% 65%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 55% 50% at 30% 65%,#000 0%,transparent 70%)}
+.art{position:relative;height:200px;overflow:hidden;border-bottom:2px solid var(--k);background:var(--y)}
+.art img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.7) contrast(1.25);mix-blend-mode:multiply;transition:filter .2s}
+.art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(20,20,20,.55) 1px,transparent 1.4px);background-size:4px 4px;mix-blend-mode:multiply;pointer-events:none;transition:opacity .2s}
+.card:hover .art img{filter:none;mix-blend-mode:normal}
+.card:hover .art::after{opacity:0}
 .art .tape{top:-12px;left:calc(50% - 40px);width:80px;height:24px;z-index:1;transform:rotate(-4deg)}
 .card:nth-child(2) .tape{left:auto;right:14px;transform:rotate(6deg)}
 .card:nth-child(3) .tape{left:14px;transform:rotate(-7deg)}
