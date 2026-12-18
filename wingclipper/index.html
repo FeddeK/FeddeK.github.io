@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WingClipper · A clipper that keeps the detail</title>
-<meta name="description" content="WingClipper is a soft clipper plugin (VST3 and AU) with spectral detail preservation: drive it hard and the lows give way while the mids and highs keep their detail.">
+<meta name="description" content="WingClipper is a spectral clipper plugin (VST3 and AU): drive it hard and the lows give way while the mids and highs keep their detail. Hard to soft shapes, symmetry, mix, delta and a low latency mode.">
 <meta property="og:title" content="WingClipper · A clipper that keeps the detail">
-<meta property="og:description" content="A soft clipper with spectral detail preservation, symmetry for even harmonics and oversampling.">
+<meta property="og:description" content="A spectral clipper that keeps the detail, with hard to soft shapes, symmetry for even harmonics, mix and delta.">
 <meta property="og:image" content="https://studiocisko.com/wingclipper/logo.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,15 +21,15 @@
   <img class="logo" src="logo.png" alt="WingClipper logo: a black W on yellow with its top clipped flat under a dashed line" width="600" height="600" style="width:min(300px,70%)">
   <div class="cat">SC-003 · WingClipper</div>
   <h1><span>Loud, without losing the detail.</span></h1>
-  <p>WingClipper is a soft clipper for mixes, drum buses and bass. Push it hard and it shaves off the peaks; turn up Detail and the loud lows give way, while the quieter mids and highs keep every bit of their detail.</p>
+  <p>WingClipper is a clipper for mixes, drum buses and bass. Push it hard and it shaves off the peaks; turn up Detail and the loud lows give way, while the quieter mids and highs keep every bit of their detail.</p>
   <p class="price"><b>Soon</b> · Windows and Mac (VST3 and AU)</p>
-  <img class="shot" src="screenshot.png" alt="The WingClipper plugin window: a scrolling waveform with the clipped-away peaks in yellow under a dashed ceiling line, a transfer curve, level meters, a per-frequency view of where it clips, and knobs for input, ceiling, symmetry, detail and output" width="920" height="620">
+  <img class="shot" src="screenshot.png?v=2" alt="The WingClipper plugin window: a scrolling waveform with the clipped-away peaks in yellow under a dashed ceiling line, a transfer curve, level meters, a per-frequency view of where it clips, and knobs for input, ceiling, shape, symmetry, detail, mix and output" width="920" height="620">
  </section>
 
- <h2 id="detail">Detail preservation</h2>
+ <h2 id="detail">The Detail knob</h2>
  <p class="lead">A normal clipper flattens everything that crosses the ceiling, so a big bass note drags the whole mix down with it and smears the quiet parts on top. WingClipper looks at the sound frequency by frequency, in tiny slices of about 10 ms, and takes away only from what's loud in that moment.</p>
  <div class="grid">
-  <div class="card"><h3>Detail at 0%</h3><p>A classic soft clipper: smooth, warm and familiar.</p></div>
+  <div class="card"><h3>Detail at 0%</h3><p>A classic clipper, as hard or as soft as you set Shape.</p></div>
   <div class="card"><h3>Detail at 100%</h3><p>The loud frequencies (usually the lows) give up what's needed; hats, vocals and synths keep their detail, even when you drive it hard.</p></div>
   <div class="card"><h3>See where it clips</h3><p>A live view per frequency shows the input and, in yellow, what's taken away. Turn up Detail and watch the yellow move into the lows.</p></div>
  </div>
@@ -37,24 +37,27 @@
  <h2>Everything a clipper needs</h2>
  <div class="grid">
   <div class="card"><h3>Input and Ceiling</h3><p>Drive the signal up to 24 dB into a ceiling you set anywhere from 0 down to -12 dB. Nothing passes above it.</p></div>
+  <div class="card"><h3>Shape</h3><p>From a hard clip, the most transparent on short peaks, through the classic soft clip to a very soft, round one.</p></div>
   <div class="card"><h3>Symmetry</h3><p>Clips the top and bottom of the wave differently, adding even harmonics for a warmer, fuller sound.</p></div>
+  <div class="card"><h3>Mix</h3><p>Blend in the unclipped signal for parallel clipping: keep the punch, add the density.</p></div>
+  <div class="card"><h3>Delta</h3><p>Hear only what the clipper takes away, so you know exactly what you're giving up.</p></div>
   <div class="card"><h3>Auto Output</h3><p>Lowers the output by as much as you raise the input, so you hear the clipping, not just the extra loudness.</p></div>
   <div class="card"><h3>Oversampling</h3><p>Off, 2x or 4x. Clipping at a higher rate keeps harsh aliasing out of your mix when you drive it hard.</p></div>
-  <div class="card"><h3>The waveform</h3><p>Three seconds of your audio scroll by, with exactly what was clipped away drawn in yellow under the ceiling line.</p></div>
-  <div class="card"><h3>Curve and meters</h3><p>See the clipping curve with a dot where your signal is right now, plus input, output and clip meters.</p></div>
+  <div class="card"><h3>Low latency</h3><p>Playing live? One click drops the latency to under 1 ms. Detail is off in this mode.</p></div>
+  <div class="card"><h3>See it happen</h3><p>Your audio scrolls by with what was clipped away in yellow, next to the clipping curve and input, output and clip meters.</p></div>
  </div>
 
  <h2>Specs</h2>
  <div class="specs">
   <div class="spec"><span>Formats</span><b>VST3, and AU on Mac</b></div>
   <div class="spec"><span>System</span><b>Windows 10 or 11 (64-bit), macOS (Apple Silicon and Intel)</b></div>
-  <div class="spec"><span>Latency</span><b>About 11 ms, compensated by your DAW automatically</b></div>
+  <div class="spec"><span>Latency</span><b>About 11 ms, compensated by your DAW automatically. Under 1 ms in low latency mode</b></div>
  </div>
 
  <h2 id="faq">Questions</h2>
  <div class="faq">
   <div><h3>Clipper or limiter?</h3><p>A clipper shapes the peaks right away instead of turning the volume down over time, so drums keep their punch. Many producers clip first and limit after.</p></div>
-  <div><h3>Why is there latency?</h3><p>Detail preservation looks at about 10 ms of audio at a time. Your DAW compensates for it, so everything stays in sync.</p></div>
+  <div><h3>Why is there latency?</h3><p>The Detail knob looks at about 10 ms of audio at a time. Your DAW compensates for it, so everything stays in sync. For live playing, switch on Low Latency (under 1 ms, Detail off).</p></div>
   <div><h3>Do I need an account or a license key?</h3><p>No. WingClipper works offline and collects no data.</p></div>
   <div><h3>Something not working?</h3><p>Email <a href="mailto:info@studiocisko.com">info@studiocisko.com</a> and we'll help.</p></div>
  </div>
