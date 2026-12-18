@@ -68,7 +68,7 @@ a{color:inherit}
 .feature .art{height:auto;flex:1 1 auto;min-height:300px;background:#1A1917}
 .feature .art img{object-fit:contain}
 .art img{display:block;width:100%;height:100%;object-fit:cover}
-.art .tape{top:-20px;left:calc(50% - 40px);width:80px;height:24px;z-index:1;transform:rotate(-4deg);background:var(--c);opacity:.8}
+.art .tape{top:-20px;left:calc(50% - 40px);width:80px;height:24px;z-index:1;transform:rotate(-4deg)}
 .card:nth-child(2) .tape{left:auto;right:14px;transform:rotate(6deg)}
 .card:nth-child(3) .tape{left:14px;transform:rotate(-7deg)}
 .card:nth-child(5) .tape{left:auto;right:18px;transform:rotate(-5deg)}
