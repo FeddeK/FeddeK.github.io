@@ -58,14 +58,14 @@ a{color:inherit}
 .head h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(60px,9vw,136px);line-height:.9;text-transform:uppercase}
 .head .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .head .marker{font-size:22px;transform:rotate(-5deg)}
-.cards{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px 24px;align-items:stretch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;align-items:stretch}
 .card{--c:var(--y);display:flex;flex-direction:column;background:var(--card);border:2px solid var(--k);text-decoration:none;color:var(--k);box-shadow:6px 7px 0 rgba(20,20,20,.14);transition:transform .15s}
 .card:nth-child(odd){transform:rotate(-.6deg)}
 .card:nth-child(even){transform:rotate(.5deg)}
 .card:hover{transform:rotate(0) translateY(-4px)}
-.card.feature{grid-row:span 2;transform:rotate(-.8deg)}
+.card.feature{grid-column:1/-1;flex-direction:row;transform:rotate(-.5deg)}
 .art{position:relative;height:190px;margin:10px 10px 0;border-bottom:6px solid var(--c);background:#141414}
-.feature .art{height:auto;flex:1 1 auto;min-height:300px;background:#1A1917}
+.feature .art{flex:0 0 58%;height:auto;min-height:360px;margin:10px 0 10px 10px;border-bottom:none;border-right:6px solid var(--c);background:#1A1917}
 .feature .art img{object-fit:contain}
 .art img{display:block;width:100%;height:100%;object-fit:cover}
 .art .tape{top:-20px;left:calc(50% - 40px);width:80px;height:24px;z-index:1;transform:rotate(-4deg)}
@@ -74,7 +74,8 @@ a{color:inherit}
 .card:nth-child(5) .tape{left:auto;right:18px;transform:rotate(-5deg)}
 .info{padding:0 16px 16px;display:flex;flex-direction:column;flex:0 0 auto}
 .info h3{align-self:flex-start;margin-top:-26px;position:relative;z-index:1;font-size:32px;padding:4px 12px 6px;background:var(--c);color:var(--k);transform:rotate(-1.5deg)}
-.feature .info h3{font-size:clamp(40px,4vw,56px);margin-top:-36px}
+.feature .info{flex:1;justify-content:center;padding:28px 28px 24px}
+.feature .info h3{font-size:clamp(40px,4vw,60px);margin-top:0}
 .info h3.px{font-family:"Press Start 2P",monospace;font-size:16px;line-height:1.2;padding:10px}
 .promise{margin-top:14px;font-size:14px;font-weight:700;line-height:1.35}
 .feature .promise{font-size:clamp(17px,1.6vw,22px)}
@@ -83,8 +84,9 @@ a{color:inherit}
 .price{display:inline-block;font-size:24px;padding:2px 12px 4px;border:2.5px solid var(--c);border-radius:3px;transform:rotate(-5deg)}
 .go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--k);color:var(--card);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .card:hover .go{background:var(--c);color:var(--k)}
-@media (max-width:1100px){.cards{grid-template-columns:1fr 1fr}.card.feature{grid-column:span 2;grid-row:auto}.feature .art{height:340px;flex:none}}
-@media (max-width:640px){.cards{grid-template-columns:1fr}.card.feature{grid-column:auto}.feature .art{height:220px;min-height:0}}
+@media (max-width:900px){.card.feature{flex-direction:column}.feature .art{flex:none;height:340px;min-height:0;margin:10px 10px 0;border-right:none;border-bottom:6px solid var(--c)}.feature .info{padding:0 16px 16px}.feature .info h3{margin-top:-36px}}
+@media (max-width:820px){.cards{gap:28px 16px}.info h3{font-size:26px}.info{padding:0 12px 14px}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.feature .art{height:220px}}
 
 /* About */
 .about{position:relative;background:var(--y);padding-top:96px;padding-bottom:104px}
