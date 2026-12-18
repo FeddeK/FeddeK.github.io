@@ -5,7 +5,7 @@ html{background:var(--paper)}
 body{font-family:"Space Mono",ui-monospace,monospace;color:var(--k);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
-.pad{padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.pad{padding-left:max(clamp(20px,4vw,48px),calc((100% - 1600px)/2));padding-right:max(clamp(20px,4vw,48px),calc((100% - 1600px)/2))}
 .anton{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1}
 .marker{font-family:"Permanent Marker",cursive}
 .label{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -27,8 +27,7 @@ a{color:inherit}
 .top nav a:hover,.top nav a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .top .marker{font-size:20px;transform:rotate(-4deg)}
 .stage{position:relative;margin-top:40px;min-height:600px}
-.dots{position:absolute;right:0;top:0;width:62%;height:100%;background-color:#3A3A36;background-image:radial-gradient(circle,var(--k) 2.6px,transparent 3px);background-size:8px 8px;clip-path:polygon(0 2%,98% 0,100% 97%,3% 100%)}
-.dots::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,var(--y) 1.6px,transparent 2px);background-size:8px 8px;background-position:4px 4px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 55% 45% at 65% 35%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 55% 45% at 65% 35%,#000 0%,transparent 70%)}
+.dots{position:absolute;right:-2%;top:-6%;width:66%;height:112%;background:url(cisko-print.webp) 55% 40%/cover no-repeat;opacity:.11;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 60% 58% at 55% 45%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 60% 58% at 55% 45%,#000 45%,transparent 100%);pointer-events:none}
 .stack{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:70px}
 .hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-size:clamp(72px,12vw,176px);line-height:.92}
 .hero h1 .strip:first-child{transform:rotate(-1.5deg)}
@@ -95,7 +94,7 @@ footer a.mail{font-size:16px;font-weight:700;text-decoration:none}
 footer a.mail:hover{text-decoration:underline}
 
 @media (max-width:700px){
- .dots{width:100%;opacity:.35}
+ .dots{width:120%;right:-30%;opacity:.09}
  .stage{min-height:0}
  .stack{padding-top:24px}
  .claims,.claims .big{justify-content:flex-start;align-self:flex-start}
