@@ -4,7 +4,7 @@
 .signup[hidden]{display:none !important}
 .signup{padding:72px 24px;display:flex;justify-content:center;text-align:left}
 .signup-box{position:relative;width:100%;max-width:760px;background:#141414;color:#F7F4EC;padding:clamp(28px,4vw,44px);box-shadow:8px 8px 0 #F2DD3D;transform:rotate(-.4deg)}
-.signup-box::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(236,232,222,.85);transform:rotate(-3deg)}
+.signup-box::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(214,204,178,.92) linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.06));clip-path:polygon(0 0,100% 0,97% 20%,100% 40%,96% 60%,100% 80%,97% 100%,3% 100%,0 80%,4% 60%,0 40%,3% 20%);transform:rotate(-3deg)}
 .signup-cat{font-family:"Space Mono",ui-monospace,monospace;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F2DD3D;margin:0 0 12px}
 .signup-title{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0}
 .signup-title span{background:#F2DD3D;color:#141414;padding:.02em .2em .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
