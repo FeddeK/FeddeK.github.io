@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Serif+Display&amp;family=Press+Start+2P&amp;family=Space+Mono:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="../plugins.css?v=96aa412">
+<link rel="stylesheet" href="../signup.css?v=list1">
 <style>.hero h1{font-family:"Press Start 2P",monospace;font-size:clamp(18px,3.2vw,30px);line-height:1.9}</style>
 </head>
 <body>
@@ -87,5 +88,19 @@
   <a href="../ducktape/"><img src="../ducktape/icon.png" alt=""><span>DuckTape<small>Tape saturation</small></span></a>
  </div>
 </main>
+<section class="signup" id="list" hidden>
+ <div class="signup-box">
+  <p class="signup-cat">The list</p>
+  <p class="signup-title"><span>New plugins and updates, first.</span></p>
+  <p class="signup-text">An email when there's a new plugin or a big update. Nothing else.</p>
+  <!-- Mailing list (Kit): put the form's URL in action, e.g. https://app.kit.com/forms/1234567/subscriptions -->
+  <form class="signup-form" action="" method="post">
+   <label class="sr" for="signup-email">Email address</label>
+   <input id="signup-email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
+   <button type="submit">Sign me up</button>
+  </form>
+  <p class="signup-small">No spam. Unsubscribe anytime.</p>
+ </div>
+</section>
 <footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span><span><a href="../">studiocisko.com</a> · <a href="mailto:info@studiocisko.com">info@studiocisko.com</a></span></div></footer>
 </body></html>
