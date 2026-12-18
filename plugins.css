@@ -50,6 +50,7 @@ th{background:var(--k);color:var(--y);font-weight:700;font-size:12px;text-transf
 td:first-child{font-weight:700;white-space:nowrap}
 td{color:var(--dim)}td:first-child{color:var(--k)}
 .table{overflow-x:auto}
+@media (max-width:560px){th,td{padding:9px 6px;font-size:12.5px}th{font-size:10.5px;letter-spacing:.06em}td:first-child{white-space:normal}}
 .demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px;margin-top:24px}
 .demo{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:2px solid var(--line);padding:12px 0;text-align:left}
 .demo span{color:var(--dim);font-size:14px}
