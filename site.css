@@ -26,7 +26,7 @@ nav a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-
 
 /* Page title */
 .title{margin-top:56px}
-.title h1{display:inline-block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,8vw,96px);line-height:.95}
+.title h1{display:inline-block;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,8vw,96px);line-height:.95}
 .title p{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
 
 /* App cards */
@@ -42,11 +42,19 @@ nav a.on{text-decoration:underline;text-decoration-thickness:2px;text-underline-
 .item .kind{font-size:13px;color:var(--dim);margin-top:4px}
 .item .links{border-top:2px solid var(--k);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px}
 
-footer{margin-top:96px;border-top:3px solid var(--k)}
-footer .wrap{padding:28px 24px 40px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px}
-footer a{text-transform:none;font-size:14px}
 
 @media (prefers-reduced-motion:reduce){.item{transition:none}}
 @media (min-width:2300px){header,main,footer{zoom:1.35}}
 @media (min-width:3000px){header,main,footer{zoom:1.75}}
 @media (min-width:3600px){header,main,footer{zoom:2}}
+
+/* Long text pages (privacy, terms) */
+.doc{max-width:760px;margin:0 auto;text-align:left;padding-bottom:24px}
+.doc .updated{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:12px}
+.doc .lead{font-size:17px;margin-top:28px}
+.doc h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.15;margin-top:44px}
+.doc h2 span{background:var(--k);color:var(--y);padding:.02em .18em .06em}
+.doc p,.doc li{font-size:15px;color:var(--dim);margin-top:12px}
+.doc ul{padding-left:22px}
+.doc li{margin-top:8px}
+.doc b{color:var(--k)}

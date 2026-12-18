@@ -6,11 +6,12 @@
 <link rel="icon" href="../audioduck/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Serif+Display&amp;family=Space+Mono:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="../site.css?v=96aa412">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../footer.css?v=f1">
+<link rel="stylesheet" href="../site.css?v=f1">
 <style>
 .contact{text-align:center}
-.contact h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,8vw,96px);line-height:.95}
+.contact h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(48px,8vw,96px);line-height:.95}
 .contact p{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:12px}
 .mail{display:inline-flex;align-items:center;gap:12px;margin-top:32px;background:var(--card);border:2px solid var(--k);padding:10px 10px 10px 22px;transform:rotate(-.5deg)}
 .mail a{font-size:20px;font-weight:700;text-decoration:none}
@@ -29,7 +30,19 @@
   <div class="mail"><a href="mailto:info@studiocisko.com">info@studiocisko.com</a><button type="button" id="copy">Copy</button></div>
  </div>
 </main>
-<footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span></div></footer>
+<footer class="sc-foot">
+ <div class="sc-foot-in">
+  <div class="sc-foot-top">
+   <a class="sc-foot-brand" href="/">Studio Cisko</a>
+   <nav class="sc-foot-nav" aria-label="Footer"><a href="/#catalog">Plugins</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a><a href="/#list">Mailing list</a></nav>
+  </div>
+  <div class="sc-foot-bottom">
+   <span>© 2026 Studio Cisko LLC</span>
+   <a href="mailto:info@studiocisko.com">info@studiocisko.com</a>
+   <span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms of sale</a></span>
+  </div>
+ </div>
+</footer>
 <script>
 document.getElementById('copy').addEventListener('click', function () {
   var b = this;

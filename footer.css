@@ -1,0 +1,14 @@
+/* One footer for the Studio Cisko pages (home, plugins, apps, contact, legal).
+   A black band with a torn top edge, so it sits well under any section. */
+.sc-foot{position:relative;background:#141414;color:#C9C4B6;margin-top:104px;font-family:"Space Mono",ui-monospace,monospace}
+.sc-foot::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:#141414;clip-path:polygon(0 100%,0 55%,3% 30%,6% 60%,9% 25%,12% 55%,15% 35%,18% 65%,21% 30%,24% 55%,27% 20%,30% 50%,33% 35%,36% 60%,39% 25%,42% 55%,45% 30%,48% 65%,51% 35%,54% 55%,57% 20%,60% 50%,63% 30%,66% 60%,69% 35%,72% 55%,75% 25%,78% 60%,81% 30%,84% 50%,87% 20%,90% 55%,93% 35%,96% 60%,100% 30%,100% 100%)}
+.sc-foot-in{max-width:1040px;margin:0 auto;padding:40px 24px 44px;display:flex;flex-direction:column;gap:28px}
+.sc-foot a{color:#ECE8DE;text-decoration:none}
+.sc-foot a:hover{color:#141414;background:#F2DD3D}
+.sc-foot-top{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:center}
+.sc-foot-brand{display:inline-block;background:#F2DD3D;color:#141414 !important;font-family:Anton,Impact,sans-serif;font-size:22px;line-height:1;text-transform:uppercase;padding:6px 10px 7px;transform:rotate(-1deg)}
+.sc-foot-brand:hover{transform:rotate(0)}
+.sc-foot-nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.sc-foot-nav a{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sc-foot-bottom{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:13px;border-top:1px dashed #3A3936;padding-top:20px}
+.sc-foot-bottom .legal{display:flex;gap:18px}

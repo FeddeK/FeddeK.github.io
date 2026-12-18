@@ -9,9 +9,10 @@
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Serif+Display&amp;family=Press+Start+2P&amp;family=Space+Mono:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="../plugins.css?v=m1">
-<link rel="stylesheet" href="../signup.css?v=list2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../footer.css?v=f1">
+<link rel="stylesheet" href="../plugins.css?v=f1">
+<link rel="stylesheet" href="../signup.css?v=list3">
 </head>
 <body>
 <header><div class="wrap"><a class="home" href="../">Studio Cisko</a><nav><a href="#sound">Sound</a><a href="#faq">FAQ</a><a href="../#catalog">All plugins</a></nav></div></header>
@@ -76,9 +77,21 @@
    <input id="signup-email" type="email" name="email_address" placeholder="you@email.com" autocomplete="email" required>
    <button type="submit">Sign me up</button>
   </form>
-  <p class="signup-small">No spam. Unsubscribe anytime.</p>
+  <p class="signup-small">No spam. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
  </div>
 </section>
-<footer><div class="wrap"><span>© 2026 Studio Cisko LLC</span><span><a href="../">studiocisko.com</a> · <a href="mailto:info@studiocisko.com">info@studiocisko.com</a></span></div></footer>
+<footer class="sc-foot">
+ <div class="sc-foot-in">
+  <div class="sc-foot-top">
+   <a class="sc-foot-brand" href="/">Studio Cisko</a>
+   <nav class="sc-foot-nav" aria-label="Footer"><a href="/#catalog">Plugins</a><a href="/apps/">Apps</a><a href="/contact/">Contact</a><a href="/#list">Mailing list</a></nav>
+  </div>
+  <div class="sc-foot-bottom">
+   <span>© 2026 Studio Cisko LLC</span>
+   <a href="mailto:info@studiocisko.com">info@studiocisko.com</a>
+   <span class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms of sale</a></span>
+  </div>
+ </div>
+</footer>
 <script src="../signup.js?v=list2" defer></script>
 </body></html>

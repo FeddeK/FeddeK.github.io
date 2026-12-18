@@ -16,5 +16,7 @@
 .signup-form button{min-height:50px;padding:0 24px;font-family:"Space Mono",ui-monospace,monospace;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#141414;background:#F2DD3D;border:0;border-radius:0;cursor:pointer;transform:rotate(1deg)}
 .signup-form button:hover{background:#F7F4EC;transform:rotate(0)}
 .signup-small{font-family:"Space Mono",ui-monospace,monospace;font-size:12px;color:#8A877E;margin:14px 0 0}
+.signup-small a{color:#8A877E}
+.signup-small a:hover{color:#141414;background:#F2DD3D}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:520px){.signup{padding:56px 16px}.signup-form button{width:100%;transform:none}}
