@@ -22,6 +22,8 @@ nav a:hover{background:none;text-decoration:underline;text-decoration-thickness:
 
 /* Hero */
 .hero{padding:56px 0 24px}
+/* Plugins without a logo: the name on a tilted sticker in the plugin's colour, as in the plugin window */
+.hero .name{display:inline-block;margin:0 0 34px;font-family:Anton,Impact,sans-serif;font-size:clamp(48px,9vw,92px);line-height:1;text-transform:uppercase;background:var(--c,var(--y));color:var(--k);padding:.08em .3em .12em;box-shadow:6px 6px 0 var(--k);transform:rotate(-2deg)}
 .hero .logo{margin:0 auto 36px;width:min(440px,86%);background:var(--k);padding:clamp(14px,2.5vw,26px);box-shadow:7px 7px 0 var(--y);transform:rotate(.6deg)}
 .cat{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 .hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,5.4vw,58px);line-height:1.22;max-width:820px;margin:0 auto}
